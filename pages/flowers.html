@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#190d19">
+    <meta name="description" content="A magical birthday garden created with love especially for Cynthia.">
+
+    <title>Cynthia's Magical Garden | Happy Birthday</title>
+
+    <!-- MAIN STYLESHEETS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/flowers.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- PAGE-SPECIFIC DESIGN -->
+    <style>
+
+        :root {
+            --garden-pink: #f5a6c8;
+            --garden-light: #ffe5f0;
+            --garden-gold: #e8c68d;
+            --garden-dark: #190d19;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body.flowers-page {
+            margin: 0;
+            color: var(--garden-light);
+            background:
+                linear-gradient(rgba(20, 8, 22, 0.84), rgba(20, 8, 22, 0.91)),
+                url("../assets/background-image.jpg") center/cover fixed;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+
+        .flowers-page .main-header {
+            background:
+                linear-gradient(rgba(20, 8, 22, 0.75), rgba(20, 8, 22, 0.85)),
+                url("../assets/images/header-flower.jpg") center 45%/cover;
+            border-bottom: 1px solid rgba(245, 166, 200, 0.2);
+        }
+
+        .flowers-page .navbar a.active {
+            color: var(--garden-pink);
+        }
+
+        /* HERO */
+
+        .garden-hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 25px;
+            text-align: center;
+            isolation: isolate;
+            background:
+                linear-gradient(rgba(19, 7, 20, 0.45), rgba(19, 7, 20, 0.78)),
+                url("../assets/images/background-image.jpg") center/cover;
+        }
+
+        .garden-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at center,
+                rgba(225, 105, 160, 0.13),
+                transparent 65%
+            );
+            z-index: -1;
+        }
+
+        .garden-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .garden-label,
+        .message-label {
+            display: inline-block;
+            color: var(--garden-gold);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            margin-bottom: 22px;
+        }
+
+        .garden-heart {
+            color: var(--garden-pink);
+            font-size: 48px;
+            margin-bottom: 10px;
+            animation: heartPulse 2s infinite;
+            text-shadow: 0 0 25px rgba(245, 166, 200, 0.6);
+        }
+
+        .garden-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 9vw, 100px);
+            font-weight: 400;
+            line-height: 1;
+            margin: 10px 0 25px;
+        }
+
+        .garden-content h1 span,
+        .garden-message h2 span,
+        .dedication-content h2 span {
+            color: var(--garden-pink);
+            font-style: italic;
+        }
+
+        .garden-intro {
+            max-width: 650px;
+            margin: 0 auto 18px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(23px, 3vw, 31px);
+            line-height: 1.5;
+        }
+
+        .garden-description {
+            max-width: 580px;
+            margin: 0 auto 35px;
+            color: rgba(255, 229, 240, 0.75);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .garden-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 29px;
+            color: #25121f;
+            background: linear-gradient(135deg, #f8c2d9, #e9a0c1);
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 40px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 10px 35px rgba(226, 120, 169, 0.2);
+        }
+
+        .garden-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(226, 120, 169, 0.35);
+        }
+
+        .garden-scroll {
+            margin-top: 65px;
+            color: rgba(255,255,255,0.65);
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        .garden-scroll span {
+            display: block;
+            margin-top: 12px;
+            font-size: 20px;
+            color: var(--garden-pink);
+            animation: scrollDown 1.5s infinite;
+        }
+
+        /* MESSAGE SECTION */
+
+        .garden-message {
+            max-width: 950px;
+            margin: auto;
+            padding: 110px 25px;
+            text-align: center;
+        }
+
+        .garden-message h2,
+        .dedication-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 6vw, 62px);
+            font-weight: 400;
+            margin: 12px 0 25px;
+        }
+
+        .garden-message > p,
+        .dedication-content > p {
+            max-width: 680px;
+            margin: auto;
+            color: rgba(255, 229, 240, 0.75);
+            font-size: 13px;
+            line-height: 2.1;
+        }
+
+        .hidden-message {
+            display: none;
+            max-width: 650px;
+            margin: 50px auto 0;
+            padding: 45px 35px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(245, 166, 200, 0.3);
+            border-radius: 22px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            animation: messageAppear 0.8s ease;
+        }
+
+        .hidden-message.show {
+            display: block;
+        }
+
+        .message-heart {
+            color: var(--garden-pink);
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hidden-message h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 500;
+            color: var(--garden-pink);
+        }
+
+        .hidden-message p {
+            color: rgba(255,255,255,0.82);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            line-height: 1.9;
+            white-space: pre-line;
+        }
+
+        .hidden-message > span {
+            display: block;
+            margin-top: 25px;
+            color: var(--garden-gold);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* FLOWER DEDICATION */
+
+        .flower-dedication {
+            position: relative;
+            padding: 110px 25px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(20, 8, 22, 0.78), rgba(20, 8, 22, 0.91)),
+                url("../assets/images/background-image.jpg") center/cover;
+            border-top: 1px solid rgba(245,166,200,0.15);
+            border-bottom: 1px solid rgba(245,166,200,0.15);
+        }
+
+        .dedication-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .dedication-content > span {
+            color: var(--garden-gold);
+            font-size: 10px;
+            letter-spacing: 4px;
+        }
+
+        .flower-symbols {
+            margin: 35px 0;
+            font-size: clamp(25px, 5vw, 42px);
+            letter-spacing: 8px;
+        }
+
+        .dedication-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 500;
+            color: var(--garden-pink);
+            margin-bottom: 30px;
+        }
+
+        /* FOOTER */
+
+        .flowers-page .main-footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(10, 5, 12, 0.8);
+        }
+
+        .flowers-page .main-footer p {
+            color: rgba(255,255,255,0.7);
+            font-size: 11px;
+        }
+
+        .flowers-page .main-footer span {
+            color: var(--garden-pink);
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.16); }
+        }
+
+        @keyframes scrollDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(7px); }
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+            .garden-hero {
+                min-height: 80vh;
+                padding: 85px 20px;
+            }
+
+            .garden-label,
+            .message-label {
+                letter-spacing: 2px;
+                font-size: 9px;
+            }
+
+            .garden-scroll {
+                margin-top: 45px;
+            }
+
+            .garden-message {
+                padding: 80px 22px;
+            }
+
+            .hidden-message {
+                padding: 30px 20px;
+            }
+
+            .hidden-message p {
+                font-size: 19px;
+            }
+
+            .flower-dedication {
+                padding: 85px 20px;
+            }
+
+            .flower-symbols {
+                letter-spacing: 3px;
+            }
+        }
+
+
+        /* =====================================
+           MOBILE HEADER AND NAVIGATION
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .flowers-page .main-header {
+                position: sticky;
+                top: 0;
+                z-index: 9999;
+
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .flowers-page .mobile-menu-toggle {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+
+                width: 42px;
+                height: 42px;
+                padding: 8px;
+
+                border: 1px solid rgba(120, 100, 255, 0.5);
+                border-radius: 12px;
+
+                background: rgba(25, 20, 55, 0.8);
+
+                cursor: pointer;
+                z-index: 10001;
+            }
+
+            .flowers-page .mobile-menu-toggle span {
+                display: block;
+                width: 21px;
+                height: 2px;
+                border-radius: 5px;
+                background: #fff;
+                transition: 0.3s ease;
+            }
+
+            .flowers-page .navbar {
+                display: none;
+
+                flex-basis: 100%;
+                width: 100%;
+
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+
+                margin-top: 12px;
+                padding: 15px;
+
+                background: rgba(13, 12, 35, 0.97);
+                border: 1px solid rgba(120, 100, 255, 0.4);
+                border-radius: 16px;
+
+                position: relative;
+                z-index: 10000;
+            }
+
+            .flowers-page .navbar.active {
+                display: flex;
+            }
+
+            .flowers-page .navbar a {
+                display: block;
+                width: 100%;
+                padding: 11px 14px;
+                text-align: center;
+                border-radius: 10px;
+            }
+
+            .flowers-page .mobile-menu-toggle.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .flowers-page .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .flowers-page .mobile-menu-toggle.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+        }
+
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+            .garden-heart,
+            .garden-scroll span {
+                animation: none;
+            }
+
+            .garden-button {
+                transition: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body class="flowers-page">
+
+    <!-- FLOWER RAIN -->
+    <div class="flower-rain" id="flowerRain"></div>
+
+    <!-- GLOWING PARTICLES -->
+    <div class="garden-particles" id="gardenParticles"></div>
+
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <!-- BRAND IMAGE -->
+        <a href="../index.html" class="brand-logo">
+            <img
+                src="../assets/nicholas-cynthia-logo.png"
+                alt="Nicholas and Cynthia Logo">
+        </a>
+
+        <!-- TEXT LOGO -->
+        <a href="../index.html" class="logo">
+            HAPPY BIRTHDAY<br>
+            <span>CYNTHIA</span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="mainNav"
+            aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- NAVIGATION -->
+        <nav class="navbar" id="mainNav" aria-label="Main navigation">
+
+            <a href="../index.html">Home</a>
+            <a href="letter.html">Love Letter</a>
+            <a href="memories.html">Memories</a>
+            <a href="reasons.html">Reasons</a>
+            <a href="birthday-film.html">Birthday Film</a>
+            <a href="flowers.html" class="active" aria-current="page">Flowers 🌺</a>
+            <a href="surprise.html">Surprise</a>
+            <a href="birthday-cake.html">Make a Wish 🎂</a>
+            <a href="final-suprise.html">Final Surprise</a>
+
+        </nav>
+
+        <!-- MUSIC BUTTON -->
+        <button
+            class="music-button"
+            id="musicToggle"
+            type="button"
+            aria-label="Play background music"
+            aria-pressed="false">
+
+            <span id="musicIcon">♪</span>
+            <span id="musicText">Play Music</span>
+
+        </button>
+
+    </header>
+
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="../assets/romantic-song.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+    </audio>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO -->
+        <section class="garden-hero">
+
+            <div class="garden-overlay"></div>
+
+            <div class="garden-content">
+
+                <span class="garden-label">
+                    A GARDEN CREATED WITH LOVE
+                </span>
+
+                <div class="garden-heart">♥</div>
+
+                <h1>
+                    For You,
+                    <span>Cynthia.</span>
+                </h1>
+
+                <p class="garden-intro">
+                    If I could gather every beautiful flower
+                    in the world, I would still choose to give
+                    them all to you.
+                </p>
+
+                <p class="garden-description">
+                    Because someone as special as you deserves
+                    a world filled with beauty, happiness,
+                    endless love and unforgettable moments.
+                </p>
+
+                <button
+                    class="garden-button"
+                    id="revealMessage"
+                    type="button"
+                    aria-controls="hiddenMessage"
+                    aria-expanded="false">
+
+                    <span>♡</span>
+                    HAPPY BIRTHDAY CYNTHIA
+
+                </button>
+
+                <div class="garden-scroll">
+                    SCROLL TO FEEL THE LOVE
+                    <span>↓</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPECIAL MESSAGE -->
+        <section class="garden-message">
+
+            <span class="message-label">
+                A LITTLE SOMETHING FOR YOU
+            </span>
+
+            <h2>
+                You are my
+                <span>favourite flower.</span>
+            </h2>
+
+            <p>
+                Cynthia, every flower has its own beauty,
+                but yours is something words cannot fully
+                describe. Your smile brings warmth, your
+                presence brings happiness, and your existence
+                makes ordinary moments feel special.
+            </p>
+
+            <div
+                class="hidden-message"
+                id="hiddenMessage"
+                aria-hidden="true">
+
+                <div class="message-heart">♥</div>
+
+                <h3>My Dearest Cynthia,</h3>
+
+                <p>Today, I celebrate more than your birthday.
+I celebrate the beautiful person you are,
+the happiness you bring and the wonderful
+memories still waiting for us.
+
+May your life bloom with joy, peace,
+success and everything your heart desires.
+
+Happy Birthday, my beautiful girl.
+
+You deserve the whole universe. ♥</p>
+
+                <span>Forever with love ♡</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- FLOWER DEDICATION -->
+        <section class="flower-dedication">
+
+            <div class="dedication-content">
+
+                <span>EVERY PETAL HAS A MESSAGE</span>
+
+                <h2>
+                    A Thousand Flowers,
+                    <span>One Special Girl.</span>
+                </h2>
+
+                <p>
+                    Let these flowers remind you that you are
+                    appreciated, cherished and celebrated.
+                </p>
+
+                <div class="flower-symbols">
+                    🌹 🌸 🌷 🌺 🌹
+                </div>
+
+                <h3>Happy Birthday, Cynthia!</h3>
+
+                <a href="../index.html" class="garden-button">
+                    Return to Our Birthday Home ♡
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <p>Made with love, especially for Cynthia.</p>
+
+        <span>LOVE IN MOTION ♥</span>
+
+    </footer>
+
+
+    <!-- PAGE SCRIPTS -->
+    <script src="../js/music.js"></script>
+    <script src="../js/flowers.js"></script>
+    <script src="../js/main.js"></script>
+
+
+    <!-- MESSAGE REVEAL -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealButton = document.getElementById("revealMessage");
+            const hiddenMessage = document.getElementById("hiddenMessage");
+
+            if (revealButton && hiddenMessage) {
+
+                revealButton.addEventListener("click", function () {
+
+                    const isOpen = hiddenMessage.classList.toggle("show");
+
+                    revealButton.setAttribute("aria-expanded", String(isOpen));
+                    hiddenMessage.setAttribute("aria-hidden", String(!isOpen));
+
+                    revealButton.innerHTML = isOpen
+                        ? "<span>♥</span> Close Your Special Message"
+                        : "<span>♡</span> HAPPY BIRTHDAY CYNTHIA";
+
+                    if (isOpen) {
+                        hiddenMessage.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

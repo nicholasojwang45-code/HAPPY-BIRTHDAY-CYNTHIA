@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#170511">
+    <meta name="description" content="One final birthday surprise, created with love especially for Cynthia.">
+
+    <title>My Final Surprise for Cynthia | Happy Birthday</title>
+
+    <!-- MAIN WEBSITE STYLESHEET -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FINAL SURPRISE PAGE DESIGN -->
+    <style>
+
+        :root {
+            --final-pink: #ff78b4;
+            --final-light: #ffd5e8;
+            --final-gold: #e8c68d;
+            --final-dark: #170511;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body.final-page {
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+
+            background:
+                radial-gradient(
+                    ellipse at 50% 35%,
+                    rgba(112, 24, 69, 0.95),
+                    rgba(23, 5, 17, 0.97) 65%,
+                    #080308
+                );
+
+            overflow-x: hidden;
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .final-page .main-header {
+            position: relative;
+            z-index: 20;
+
+            background:
+                linear-gradient(
+                    rgba(20, 7, 20, 0.76),
+                    rgba(20, 7, 20, 0.88)
+                ),
+                url("../assets/images/header-flower.jpg") center 45% / cover;
+
+            border-bottom: 1px solid rgba(255, 120, 180, 0.2);
+        }
+
+        .final-page .navbar a.active {
+            color: var(--final-pink);
+        }
+
+        .final-page .logo span {
+            color: var(--final-pink);
+        }
+
+        /* =====================================
+           MAIN CELEBRATION AREA
+        ===================================== */
+
+        .final-container {
+            position: relative;
+
+            min-height: 100vh;
+            min-height: 100svh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 100px 20px;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .final-background-glow {
+            position: absolute;
+
+            width: min(600px, 90vw);
+            height: min(600px, 90vw);
+
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background: rgba(247, 32, 122, 0.19);
+            filter: blur(110px);
+
+            animation: finalGlow 6s ease-in-out infinite alternate;
+
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .final-ring {
+            position: absolute;
+
+            width: 550px;
+            height: 550px;
+
+            max-width: 90vw;
+            max-height: 90vw;
+
+            border: 1px solid rgba(255, 154, 199, 0.12);
+            border-radius: 50%;
+
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .final-ring::before,
+        .final-ring::after {
+            content: "";
+
+            position: absolute;
+            inset: 35px;
+
+            border: 1px solid rgba(255, 154, 199, 0.09);
+            border-radius: 50%;
+        }
+
+        .final-ring::after {
+            inset: 75px;
+        }
+
+        .final-content {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 850px;
+
+            text-align: center;
+        }
+
+        /* =====================================
+           INTRODUCTION
+        ===================================== */
+
+        .final-label {
+            display: inline-block;
+
+            color: var(--final-gold);
+
+            font-size: 10px;
+            font-weight: 500;
+
+            letter-spacing: 5px;
+            line-height: 2;
+
+            margin-bottom: 20px;
+        }
+
+        .final-heart {
+            display: block;
+
+            color: var(--final-pink);
+
+            font-size: 43px;
+
+            margin: 5px 0 15px;
+
+            text-shadow: 0 0 30px rgba(255, 120, 180, 0.7);
+
+            animation: heartBeat 2s ease-in-out infinite;
+        }
+
+        .final-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(49px, 9vw, 100px);
+            font-weight: 400;
+
+            line-height: 1.05;
+
+            margin: 15px 0 25px;
+        }
+
+        .final-content h1 span {
+            color: var(--final-pink);
+
+            font-style: italic;
+
+            text-shadow: 0 0 35px rgba(247, 32, 122, 0.45);
+        }
+
+        .final-intro {
+            max-width: 620px;
+
+            margin: 0 auto 35px;
+
+            color: #ead5e1;
+
+            line-height: 2;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        /* =====================================
+           REVEAL BUTTON
+        ===================================== */
+
+        .final-reveal-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 17px 34px;
+
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+
+            background: linear-gradient(135deg, #fa2783, #b9005b);
+
+            color: white;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+
+            letter-spacing: 1px;
+
+            cursor: pointer;
+
+            box-shadow: 0 0 30px rgba(247, 32, 122, 0.35);
+
+            transition: 0.35s ease;
+        }
+
+        .final-reveal-button:hover {
+            transform: translateY(-5px) scale(1.03);
+
+            box-shadow: 0 0 45px rgba(247, 32, 122, 0.65);
+        }
+
+        .final-reveal-button:focus-visible,
+        .final-home-button:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 5px;
+        }
+
+        .final-reveal-button:disabled {
+            cursor: default;
+            opacity: 0.8;
+            transform: none;
+        }
+
+        /* =====================================
+           FINAL LOVE MESSAGE
+        ===================================== */
+
+        .final-message {
+            display: none;
+
+            margin: 45px auto 0;
+            padding: 45px 38px;
+
+            width: 100%;
+            max-width: 680px;
+
+            border: 1px solid rgba(255, 105, 170, 0.35);
+            border-radius: 25px;
+
+            background: rgba(255, 255, 255, 0.075);
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .final-message.show {
+            display: block;
+            animation: finalReveal 1s ease both;
+        }
+
+        .final-message-heart {
+            color: var(--final-pink);
+
+            font-size: 34px;
+
+            margin-bottom: 10px;
+        }
+
+        .final-message h2 {
+            color: #ff91c1;
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(29px, 5vw, 42px);
+            font-weight: 500;
+
+            margin: 10px 0 25px;
+        }
+
+        .final-message p {
+            color: #f6e5ee;
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(18px, 2.5vw, 22px);
+
+            line-height: 1.9;
+
+            white-space: pre-line;
+
+            margin: 0;
+        }
+
+        .final-divider {
+            width: 65px;
+            height: 1px;
+
+            margin: 30px auto;
+
+            background: var(--final-pink);
+        }
+
+        .final-signature {
+            color: #ff9ac7;
+
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: 26px;
+            font-style: italic;
+
+            margin-top: 25px;
+        }
+
+        /* =====================================
+           HOME BUTTON
+        ===================================== */
+
+        .final-home-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            margin-top: 32px;
+            padding: 14px 27px;
+
+            border: 1px solid #ff4c9b;
+            border-radius: 40px;
+
+            color: white;
+            text-decoration: none;
+
+            background: rgba(247, 32, 122, 0.15);
+
+            font-size: 11px;
+            font-weight: 500;
+
+            letter-spacing: 0.5px;
+
+            transition: 0.3s ease;
+        }
+
+        .final-home-button:hover {
+            background: #b9005b;
+            transform: translateY(-4px);
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .final-footer {
+            position: absolute;
+
+            bottom: 22px;
+            left: 0;
+
+            width: 100%;
+
+            padding: 0 15px;
+
+            text-align: center;
+
+            color: rgba(255, 255, 255, 0.55);
+
+            font-size: 9px;
+            letter-spacing: 3px;
+
+            z-index: 2;
+        }
+
+        /* =====================================
+           CELEBRATION PARTICLES
+        ===================================== */
+
+        .celebration-particle {
+            position: fixed;
+
+            top: -45px;
+
+            z-index: 9999;
+
+            pointer-events: none;
+            user-select: none;
+
+            animation: particleFall linear forwards;
+        }
+
+        /* =====================================
+           ANIMATIONS
+        ===================================== */
+
+        @keyframes finalGlow {
+            from {
+                opacity: 0.45;
+                scale: 0.85;
+            }
+
+            to {
+                opacity: 1;
+                scale: 1.15;
+            }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes finalReveal {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes particleFall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* =====================================
+           MOBILE NAVIGATION
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .final-page .main-header {
+                position: sticky;
+                top: 0;
+                z-index: 9999;
+
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+
+                padding: 12px 4%;
+            }
+
+            .final-page .mobile-menu-toggle {
+                display: flex;
+
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+
+                gap: 5px;
+
+                width: 42px;
+                height: 42px;
+
+                padding: 8px;
+
+                border: 1px solid rgba(255, 120, 180, 0.5);
+                border-radius: 12px;
+
+                background: rgba(35, 5, 24, 0.85);
+
+                cursor: pointer;
+                z-index: 10001;
+            }
+
+            .final-page .mobile-menu-toggle span {
+                display: block;
+
+                width: 21px;
+                height: 2px;
+
+                border-radius: 5px;
+
+                background: white;
+
+                transition: 0.3s ease;
+            }
+
+            .final-page .navbar {
+                display: none;
+
+                flex-basis: 100%;
+                width: 100%;
+
+                flex-direction: column;
+                align-items: stretch;
+
+                gap: 8px;
+
+                margin-top: 12px;
+                padding: 15px;
+
+                background: rgba(17, 5, 17, 0.98);
+
+                border: 1px solid rgba(255, 120, 180, 0.3);
+                border-radius: 16px;
+
+                position: relative;
+                z-index: 10000;
+            }
+
+            .final-page .navbar.active {
+                display: flex;
+            }
+
+            .final-page .navbar a {
+                display: block;
+                width: 100%;
+
+                padding: 12px 14px;
+
+                text-align: center;
+
+                border-radius: 10px;
+            }
+
+            .final-page .navbar a:hover,
+            .final-page .navbar a.active {
+                background: rgba(255, 120, 180, 0.12);
+                color: var(--final-pink);
+            }
+
+            /* Animated hamburger icon */
+
+            .final-page .mobile-menu-toggle.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .final-page .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .final-page .mobile-menu-toggle.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            .final-container {
+                min-height: 90vh;
+                padding: 85px 16px 100px;
+            }
+
+            .final-label {
+                font-size: 8px;
+                letter-spacing: 3px;
+            }
+
+            .final-intro {
+                font-size: 13px;
+                padding: 0 5px;
+            }
+
+            .final-reveal-button {
+                padding: 15px 23px;
+                font-size: 10px;
+            }
+
+            .final-message {
+                padding: 30px 20px;
+                margin-top: 35px;
+            }
+
+            .final-message p {
+                font-size: 18px;
+            }
+
+            .final-footer {
+                font-size: 7px;
+                letter-spacing: 2px;
+            }
+        }
+
+        /* =====================================
+           SMALL MOBILE SCREENS
+        ===================================== */
+
+        @media (max-width: 420px) {
+
+            .final-page .main-header {
+                gap: 8px;
+            }
+
+            .final-page .logo {
+                font-size: 12px;
+            }
+
+            .final-page .music-button {
+                padding: 8px 10px;
+                font-size: 10px;
+            }
+
+            .final-message {
+                padding: 25px 16px;
+            }
+
+        }
+
+        /* =====================================
+           REDUCED MOTION
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .final-background-glow,
+            .final-heart {
+                animation: none;
+            }
+
+            .celebration-particle {
+                display: none;
+            }
+
+            .final-reveal-button,
+            .final-home-button {
+                transition: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body class="final-page">
+
+    <!-- =====================================
+         NAVIGATION
+    ===================================== -->
+
+    <header class="main-header">
+
+        <!-- BRAND IMAGE -->
+        <a href="../index.html" class="brand-logo">
+            <img src="../assets/nicholas-cynthia-logo.png"
+                 alt="Nicholas and Cynthia Logo">
+        </a>
+
+        <!-- TEXT LOGO -->
+        <a href="../index.html" class="logo">
+            HAPPY BIRTHDAY <span>CYNTHIA.</span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button class="mobile-menu-toggle"
+                id="mobileMenuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- NAVIGATION LINKS -->
+        <nav class="navbar" id="mainNav" aria-label="Main navigation">
+
+            <a href="../index.html">Home</a>
+
+            <a href="letter.html">Love Letter</a>
+
+            <a href="memories.html">Memories</a>
+
+            <a href="reasons.html">Reasons</a>
+
+            <a href="birthday-film.html">Birthday Film</a>
+
+            <a href="flowers.html">Flowers 🌺</a>
+
+            <a href="surprise.html">Surprise 🎁</a>
+
+            <a href="birthday-cake.html">Make a Wish 🎂</a>
+
+            <a href="final-surprise.html"
+               class="active"
+               aria-current="page">
+                Final Surprise
+            </a>
+
+        </nav>
+
+        <!-- MUSIC CONTROL -->
+        <button class="music-button"
+                id="musicToggle"
+                type="button"
+                aria-label="Play background music"
+                aria-pressed="false">
+
+            <span id="musicIcon">♪</span>
+            <span id="musicText">Play Music</span>
+
+        </button>
+
+    </header>
+
+    <!-- =====================================
+         BACKGROUND MUSIC
+    ===================================== -->
+
+    <audio id="backgroundMusic" loop preload="auto">
+
+        <source src="../assets/romantic-song.mp3"
+                type="audio/mpeg">
+
+        Your browser does not support audio playback.
+
+    </audio>
+
+    <!-- =====================================
+         MAIN CELEBRATION
+    ===================================== -->
+
+    <main class="final-container">
+
+        <div class="final-background-glow"></div>
+
+        <div class="final-ring"></div>
+
+        <section class="final-content">
+
+            <!-- INTRODUCTION -->
+            <p class="final-label">
+                From NICHOLAS · HAPPY BIRTHDAY LOVE
+            </p>
+
+            <span class="final-heart">♥</span>
+
+            <h1>
+                Happy Birthday,<br>
+                ❤️ <br>
+                <span>My Cynthia</span>
+            </h1>
+
+            <p class="final-intro">
+                I saved one last message, just for you.
+            </p>
+
+            <!-- REVEAL BUTTON -->
+            <button
+                class="final-reveal-button"
+                id="finalReveal"
+                type="button"
+                aria-controls="finalMessage"
+                aria-expanded="false">
+
+                ♥ REVEAL ♥
+
+            </button>
+
+            <!-- FINAL MESSAGE -->
+            <div
+                class="final-message"
+                id="finalMessage"
+                aria-hidden="true">
+
+                <div class="final-message-heart">♥</div>
+
+                <h2>To My Precious Cynthia 💗</h2>
+
+                <p>My beautiful Cynthia,
+
+If I could give you one gift beyond everything else,
+it would be the ability to see yourself through my eyes.
+
+You would see someone precious, someone worth celebrating,
+someone whose smile can brighten an ordinary day.
+
+I hope this birthday reminds you that you matter,
+that your dreams are important, and that you deserve
+all the beautiful things life has to offer.
+
+May this new chapter bring you laughter, success,
+peace, unforgettable adventures and endless happiness.
+
+Thank you for being part of my story.
+
+Happy Birthday, Cynthia.
+Keep shining, keep smiling and keep being wonderfully you.</p>
+
+                <div class="final-divider"></div>
+
+                <div class="final-signature">
+                    With all my heart, always. ❤️<br>
+                    From: NICHOLAS
+                </div>
+
+                <a href="../index.html" class="final-home-button">
+                    RETURN TO OUR LITTLE WORLD ✨
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <div class="final-footer">
+            HAPPY BIRTHDAY · MADE ESPECIALLY FOR CYNTHIA
+        </div>
+
+    </main>
+
+    <!-- =====================================
+         SHARED WEBSITE SCRIPTS
+    ===================================== -->
+
+    <script src="../js/music.js"></script>
+
+    <script src="../js/main.js"></script>
+
+    <!-- =====================================
+         FINAL SURPRISE INTERACTION
+    ===================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const finalButton = document.getElementById("finalReveal");
+            const finalMessage = document.getElementById("finalMessage");
+
+            if (!finalButton || !finalMessage) {
+                return;
+            }
+
+            let hasRevealed = false;
+
+            finalButton.addEventListener("click", function () {
+
+                if (hasRevealed) {
+                    return;
+                }
+
+                hasRevealed = true;
+
+                // Reveal the birthday message
+                finalMessage.classList.add("show");
+
+                finalMessage.setAttribute("aria-hidden", "false");
+
+                finalButton.setAttribute("aria-expanded", "true");
+
+                finalButton.textContent = "A MESSAGE FROM MY HEART ❤️";
+
+                finalButton.disabled = true;
+
+                // Celebration animation
+                const reducedMotion = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches;
+
+                if (!reducedMotion) {
+
+                    const celebration = [
+                        "❤️",
+                        "💕",
+                        "💗",
+                        "🌹",
+                        "🌸",
+                        "✨",
+                        "💖"
+                    ];
+
+                    for (let i = 0; i < 55; i++) {
+
+                        const particle = document.createElement("span");
+
+                        particle.className = "celebration-particle";
+
+                        particle.setAttribute("aria-hidden", "true");
+
+                        particle.textContent =
+                            celebration[
+                                Math.floor(Math.random() * celebration.length)
+                            ];
+
+                        particle.style.left = Math.random() * 100 + "vw";
+
+                        particle.style.fontSize =
+                            (14 + Math.random() * 22) + "px";
+
+                        const duration = 4 + Math.random() * 5;
+
+                        particle.style.animationDuration = duration + "s";
+
+                        particle.style.animationDelay =
+                            (Math.random() * 2) + "s";
+
+                        document.body.appendChild(particle);
+
+                        window.setTimeout(function () {
+                            particle.remove();
+                        }, (duration + 2) * 1000);
+
+                    }
+
+                }
+
+                // Bring the revealed message into view
+                window.setTimeout(function () {
+
+                    finalMessage.scrollIntoView({
+                        behavior: reducedMotion ? "auto" : "smooth",
+                        block: "center"
+                    });
+
+                }, 250);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

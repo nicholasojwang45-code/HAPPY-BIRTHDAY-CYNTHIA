@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#260d19">
+
+    <title>A Letter for Cynthia | Happy Birthday</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =====================================
+           PAGE BACKGROUND
+        ===================================== */
+
+        .letter-page {
+            min-height: 100vh;
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(105, 17, 66, 0.7),
+                    rgba(11, 3, 9, 0.98) 70%
+                );
+
+            overflow-x: hidden;
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .letter-page .main-header {
+            background:
+                linear-gradient(
+                    rgba(35, 5, 24, 0.82),
+                    rgba(35, 5, 24, 0.9)
+                ),
+                url("../assets/header-flower.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            border-bottom: 1px solid rgba(255, 105, 170, 0.3);
+        }
+
+        /* =====================================
+           MAIN CONTAINER
+        ===================================== */
+
+        .letter-container {
+            min-height: 100vh;
+            width: 100%;
+            box-sizing: border-box;
+
+            padding: 155px 20px 85px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .letter-content {
+            width: 100%;
+            max-width: 850px;
+            text-align: center;
+        }
+
+        /* =====================================
+           HEADING
+        ===================================== */
+
+        .letter-heading {
+            color: #ff91c1;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+        }
+
+        .letter-content h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(42px, 7vw, 76px);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .letter-content h1 span {
+            color: #ff4c9b;
+            text-shadow: 0 0 25px rgba(247, 32, 122, 0.25);
+        }
+
+        /* =====================================
+           ENVELOPE
+        ===================================== */
+
+        .envelope-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 35px auto 25px;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+
+            width: 220px;
+            height: 150px;
+
+            padding: 0;
+            border: none;
+            border-radius: 8px;
+
+            background: linear-gradient(
+                135deg,
+                #fa2783,
+                #b9005b
+            );
+
+            box-shadow:
+                0 15px 40px rgba(247, 32, 122, 0.25),
+                0 0 40px rgba(247, 32, 122, 0.15);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-8px) scale(1.03);
+
+            box-shadow:
+                0 20px 50px rgba(247, 32, 122, 0.4);
+        }
+
+        .envelope:focus-visible {
+            outline: 3px solid #ffb1d2;
+            outline-offset: 5px;
+        }
+
+        /* ENVELOPE FLAP */
+
+        .envelope::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-top: 85px solid #ff83b9;
+
+            transform-origin: top;
+            transition: transform 0.7s ease;
+
+            z-index: 3;
+            backface-visibility: visible;
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+        }
+
+        /* ENVELOPE LOWER FOLD */
+
+        .envelope::after {
+            content: "";
+
+            position: absolute;
+            bottom: 0;
+            left: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left: 110px solid transparent;
+            border-right: 110px solid transparent;
+            border-bottom: 85px solid #d91670;
+
+            z-index: 2;
+        }
+
+        .envelope-heart {
+            position: relative;
+            z-index: 4;
+
+            font-size: 43px;
+
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
+
+            transition: transform 0.4s ease;
+        }
+
+        .envelope.open .envelope-heart {
+            transform: scale(0.8);
+        }
+
+        /* =====================================
+           INSTRUCTION
+        ===================================== */
+
+        .letter-hint {
+            color: #e8c8d9;
+            margin: 25px 0 35px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           LETTER PAPER
+        ===================================== */
+
+        .letter-paper {
+            display: none;
+
+            width: 100%;
+            box-sizing: border-box;
+
+            padding: 50px 55px;
+
+            border-radius: 18px;
+
+            text-align: left;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #fff5f9,
+                    #f8dce9
+                );
+
+            color: #4b1530;
+
+            border: 1px solid rgba(255,255,255,0.5);
+
+            box-shadow:
+                0 25px 80px rgba(0,0,0,0.4),
+                0 0 35px rgba(247,32,122,0.12);
+        }
+
+        .letter-paper.show {
+            display: block;
+            animation: letterAppear 0.9s ease both;
+        }
+
+        .letter-paper h2 {
+            font-family: "Cormorant Garamond", Georgia, serif;
+            color: #b9005b;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .letter-paper p {
+            font-family: Georgia, serif;
+            font-size: 16px;
+            line-height: 2;
+            margin-bottom: 19px;
+            color: #54223b;
+        }
+
+        .letter-divider {
+            width: 90px;
+            height: 2px;
+
+            background: linear-gradient(
+                to right,
+                #fa2783,
+                #b9005b
+            );
+
+            margin: 25px 0;
+        }
+
+        .letter-signature {
+            margin-top: 35px;
+
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 28px;
+            font-style: italic;
+            font-weight: 600;
+
+            color: #b9005b;
+        }
+
+        .letter-signature span {
+            display: block;
+            margin-top: 8px;
+            font-size: 22px;
+        }
+
+        /* =====================================
+           CLOSE BUTTON
+        ===================================== */
+
+        .letter-close {
+            display: inline-block;
+
+            margin-top: 30px;
+            padding: 14px 30px;
+
+            border: none;
+            border-radius: 50px;
+
+            color: white;
+
+            background: linear-gradient(
+                135deg,
+                #fa2783,
+                #b9005b
+            );
+
+            cursor: pointer;
+
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+
+            transition: 0.3s;
+        }
+
+        .letter-close:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(247,32,122,0.35);
+        }
+
+        /* =====================================
+           DECORATION
+        ===================================== */
+
+        .letter-decoration {
+            color: #ff83b9;
+            font-size: 25px;
+            letter-spacing: 12px;
+            margin-top: 25px;
+        }
+
+        /* =====================================
+           ANIMATION
+        ===================================== */
+
+        @keyframes letterAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        /* =====================================
+           MOBILE RESPONSIVENESS
+        ===================================== */
+
+        @media(max-width: 650px) {
+
+            .letter-container {
+                padding: 135px 15px 65px;
+            }
+
+            .letter-paper {
+                padding: 32px 23px;
+            }
+
+            .letter-paper h2 {
+                font-size: 29px;
+            }
+
+            .letter-paper p {
+                font-size: 14px;
+                line-height: 1.9;
+            }
+
+            .envelope {
+                width: 190px;
+                height: 135px;
+            }
+
+            .envelope::before {
+                border-left-width: 95px;
+                border-right-width: 95px;
+                border-top-width: 75px;
+            }
+
+            .envelope::after {
+                border-left-width: 95px;
+                border-right-width: 95px;
+                border-bottom-width: 75px;
+            }
+
+        }
+
+        /* =====================================
+           MOBILE HEADER AND NAVIGATION
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .letter-page .main-header {
+                position: sticky;
+                top: 0;
+                z-index: 9999;
+
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .letter-page .mobile-menu-toggle {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+
+                width: 42px;
+                height: 42px;
+                padding: 8px;
+
+                border: 1px solid rgba(120, 100, 255, 0.5);
+                border-radius: 12px;
+
+                background: rgba(25, 20, 55, 0.8);
+
+                cursor: pointer;
+                z-index: 10001;
+            }
+
+            .letter-page .mobile-menu-toggle span {
+                display: block;
+                width: 21px;
+                height: 2px;
+                border-radius: 5px;
+                background: #fff;
+                transition: 0.3s ease;
+            }
+
+            .letter-page .navbar {
+                display: none;
+
+                flex-basis: 100%;
+                width: 100%;
+
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+
+                margin-top: 12px;
+                padding: 15px;
+
+                background: rgba(13, 12, 35, 0.97);
+                border: 1px solid rgba(120, 100, 255, 0.4);
+                border-radius: 16px;
+
+                position: relative;
+                z-index: 10000;
+            }
+
+            .letter-page .navbar.active {
+                display: flex;
+            }
+
+            .letter-page .navbar a {
+                display: block;
+                width: 100%;
+                padding: 11px 14px;
+                text-align: center;
+                border-radius: 10px;
+            }
+
+            .letter-page .mobile-menu-toggle.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .letter-page .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .letter-page .mobile-menu-toggle.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+        }
+
+        /* =====================================
+           REDUCED MOTION
+        ===================================== */
+
+        @media(prefers-reduced-motion: reduce) {
+
+            .envelope,
+            .envelope::before,
+            .envelope-heart,
+            .letter-close {
+                transition: none;
+            }
+
+            .letter-paper.show {
+                animation: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="letter-page">
+
+    <!-- FLOATING DECORATIONS -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <!-- BRAND IMAGE -->
+        <a href="../index.html" class="brand-logo">
+            <img
+                src="../assets/nicholas-cynthia-logo.png"
+                alt="Nicholas and Cynthia Logo">
+        </a>
+
+        <!-- TEXT LOGO -->
+        <a href="../index.html" class="logo">
+            HAPPY BIRTHDAY <span>♡</span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="mobile-menu-toggle"
+            id="mobileMenuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="mainNav"
+            aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- NAVIGATION -->
+        <nav class="navbar" id="mainNav">
+
+            <a href="../index.html">Home</a>
+            <a href="letter.html" class="active">Love Letter</a>
+            <a href="memories.html">Memories</a>
+            <a href="reasons.html">Reasons</a>
+            <a href="flowers.html">Flowers 🌺</a>
+            <a href="surprise.html">Surprise 🎁</a>
+            <a href="birthday-film.html">Birthday Film</a>
+            <a href="birthday-cake.html">Make a Wish 🎂</a>
+            <a href="final-suprise.html">Final Surprise</a>
+
+        </nav>
+
+        <!-- MUSIC BUTTON -->
+        <button
+            type="button"
+            id="musicToggle"
+            class="music-button"
+            aria-label="Play or pause music">
+
+            <span id="musicIcon">♫</span>
+            <span id="musicText">Play Music</span>
+
+        </button>
+
+    </header>
+
+    <!-- MAIN LETTER CONTENT -->
+    <main class="letter-container">
+
+        <section class="letter-content">
+
+            <p class="letter-heading">
+                A MESSAGE FROM MY HEART
+            </p>
+
+            <h1>
+                To My Beautiful <span>Cynthia</span>
+            </h1>
+
+            <!-- ENVELOPE -->
+            <div class="envelope-wrapper">
+
+                <button
+                    type="button"
+                    class="envelope"
+                    id="letterEnvelope"
+                    aria-expanded="false"
+                    aria-controls="letterPaper"
+                    aria-label="Open your love letter">
+
+                    <span class="envelope-heart">❤️</span>
+
+                </button>
+
+            </div>
+
+            <!-- INSTRUCTION -->
+            <p class="letter-hint" id="letterHint" aria-live="polite">
+                Tap the envelope to open your letter.
+            </p>
+
+            <!-- LETTER -->
+            <article
+                class="letter-paper"
+                id="letterPaper"
+                aria-hidden="true">
+
+                <h2>My Dearest Cynthia,</h2>
+
+                <div class="letter-divider"></div>
+
+                <p>
+                    Sometimes words are not enough to explain
+                    how special someone is. But today, I want
+                    to take a moment to remind you how much
+                    you mean to me.
+                </p>
+
+                <p>
+                    You bring a beautiful kind of happiness
+                    into my life. Your smile makes ordinary
+                    moments feel extraordinary, and your
+                    presence makes life more meaningful.
+                </p>
+
+                <p>
+                    I may not always find the perfect words,
+                    and I may not always express everything
+                    perfectly, but please know that I appreciate
+                    you more than words can describe.
+                </p>
+
+                <p>
+                    On your special day, I wish you happiness,
+                    success, peace, beautiful opportunities,
+                    and countless reasons to smile.
+                </p>
+
+                <p>
+                    May your dreams grow bigger, your heart
+                    remain beautiful, and your future be filled
+                    with wonderful moments.
+                </p>
+
+                <p>
+                    Thank you for being you, Cynthia.
+                    Today, tomorrow, and in every beautiful
+                    chapter ahead, I hope you always remember
+                    how precious you are.
+                </p>
+
+                <div class="letter-divider"></div>
+
+                <div class="letter-signature">
+                    With love, always<br> From Nicholas
+                    <span>❤️</span>
+                </div>
+
+                <div style="text-align:center;">
+
+                    <button
+                        type="button"
+                        class="letter-close"
+                        id="letterClose">
+
+                        CLOSE LETTER
+
+                    </button>
+
+                </div>
+
+            </article>
+
+            <div class="letter-decoration">
+                ❀ ♡ ❀
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <p>
+            Made with ❤️ for someone truly special.
+        </p>
+
+        <span>Forever & Always ♡</span>
+
+    </footer>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop preload="auto">
+
+        <source
+            src="../assets/romantic-song.mp3"
+            type="audio/mpeg">
+
+        Your browser does not support audio playback.
+
+    </audio>
+
+    <!-- SHARED MUSIC SCRIPT -->
+    <script src="../js/music.js"></script>
+
+    <!-- SHARED WEBSITE SCRIPT -->
+    <script src="../js/main.js"></script>
+
+    <!-- LETTER INTERACTION -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const envelope = document.getElementById("letterEnvelope");
+
+            const paper = document.getElementById("letterPaper");
+
+            const hint = document.getElementById("letterHint");
+
+            const closeButton = document.getElementById("letterClose");
+
+            function openLetter() {
+
+                envelope.classList.add("open");
+
+                paper.classList.add("show");
+
+                envelope.setAttribute("aria-expanded", "true");
+
+                paper.setAttribute("aria-hidden", "false");
+
+                envelope.setAttribute("aria-label", "Close your love letter");
+
+                hint.textContent =
+                    "A little message, written just for you, Cynthia ❤️";
+
+                setTimeout(function () {
+
+                    paper.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                }, 350);
+
+            }
+
+            function closeLetter() {
+
+                envelope.classList.remove("open");
+
+                paper.classList.remove("show");
+
+                envelope.setAttribute("aria-expanded", "false");
+
+                paper.setAttribute("aria-hidden", "true");
+
+                envelope.setAttribute("aria-label", "Open your love letter");
+
+                hint.textContent =
+                    "Your letter is safely tucked away. Open it again whenever you wish ❤️";
+
+                envelope.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+            envelope.addEventListener("click", function () {
+
+                if (paper.classList.contains("show")) {
+
+                    closeLetter();
+
+                } else {
+
+                    openLetter();
+
+                }
+
+            });
+
+            closeButton.addEventListener("click", closeLetter);
+
+        });
+
+    </script>
+
+</body>
+</html>

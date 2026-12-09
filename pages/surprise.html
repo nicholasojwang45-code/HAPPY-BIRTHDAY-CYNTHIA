@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#260d19">
+
+    <title>Little Surprises for Cynthia | Happy Birthday</title>
+
+    <!-- MAIN STYLESHEETS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/surprise.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- PAGE DESIGN -->
+    <style>
+
+        /* =================================
+           SURPRISE PAGE BACKGROUND
+        ================================= */
+
+        .surprises-page {
+            min-height: 100vh;
+            color: #fff;
+            background:
+                linear-gradient(
+                    rgba(16, 3, 12, 0.78),
+                    rgba(16, 3, 12, 0.88)
+                ),
+                url("../assets/images/background-surprise.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+
+        /* =================================
+           HEADER BACKGROUND
+        ================================= */
+
+        .surprises-page .main-header {
+            background:
+                linear-gradient(
+                    rgba(31, 5, 22, 0.82),
+                    rgba(31, 5, 22, 0.82)
+                ),
+                url("../assets/images/header-flower.jpg");
+
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid rgba(255, 105, 170, 0.3);
+        }
+
+
+        /* =================================
+           MAIN CONTAINER
+        ================================= */
+
+        .surprises-container {
+            width: min(1150px, 92%);
+            margin: auto;
+            padding: 155px 0 90px;
+        }
+
+
+        /* =================================
+           PAGE INTRODUCTION
+        ================================= */
+
+        .surprises-heading {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 65px;
+        }
+
+        .surprises-heading small {
+            display: inline-block;
+            color: #ff9ac5;
+            letter-spacing: 5px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .surprises-heading h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(42px, 7vw, 75px);
+            font-weight: 600;
+            line-height: 1.1;
+            margin: 20px 0;
+            text-shadow: 0 0 25px rgba(247, 32, 122, 0.3);
+        }
+
+        .surprises-heading h1 span {
+            display: block;
+            color: #ff4c9b;
+        }
+
+        .surprises-heading p {
+            max-width: 620px;
+            margin: auto;
+            color: #f0d8e5;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .heading-decoration {
+            color: #ff72ad;
+            font-size: 27px;
+            margin-top: 25px;
+            letter-spacing: 12px;
+        }
+
+
+        /* =================================
+           SURPRISE GRID
+        ================================= */
+
+        .surprise-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+
+        /* =================================
+           SURPRISE CARDS
+        ================================= */
+
+        .surprise-item {
+            position: relative;
+            overflow: hidden;
+            padding: 42px 30px;
+            border-radius: 24px;
+            text-align: center;
+
+            background: rgba(36, 8, 27, 0.82);
+            border: 1px solid rgba(255, 105, 170, 0.28);
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            transition:
+                transform 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+        .surprise-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 15%;
+            width: 70%;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #ff5da5,
+                transparent
+            );
+        }
+
+        .surprise-item:hover {
+            transform: translateY(-9px);
+            border-color: #f7207a;
+            box-shadow: 0 18px 45px rgba(247, 32, 122, 0.2);
+        }
+
+
+        /* =================================
+           CARD ICONS
+        ================================= */
+
+        .surprise-item-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            width: 95px;
+            height: 95px;
+            margin: 0 auto 22px;
+
+            border-radius: 50%;
+            background: rgba(247, 32, 122, 0.12);
+            border: 1px solid rgba(255, 105, 170, 0.3);
+
+            font-size: 46px;
+
+            box-shadow: 0 0 25px rgba(247, 32, 122, 0.12);
+        }
+
+
+        /* =================================
+           CARD TEXT
+        ================================= */
+
+        .surprise-item h2 {
+            color: #ff91c1;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 31px;
+            margin-bottom: 12px;
+        }
+
+        .surprise-item p {
+            color: #e9d2df;
+            line-height: 1.9;
+            font-size: 13px;
+            min-height: 50px;
+        }
+
+
+        /* =================================
+           OPEN BUTTON
+        ================================= */
+
+        .surprise-open-button {
+            margin-top: 22px;
+            padding: 14px 29px;
+
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+
+            background: linear-gradient(
+                135deg,
+                #fa2783,
+                #b9005b
+            );
+
+            color: #fff;
+            font-family: "Poppins", sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .surprise-open-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 28px rgba(247, 32, 122, 0.45);
+        }
+
+        .surprise-open-button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 4px;
+        }
+
+
+        /* =================================
+           REVEALED MESSAGES
+        ================================= */
+
+        .surprise-reveal {
+            display: none;
+            margin-top: 25px;
+            padding: 23px;
+
+            border-radius: 17px;
+
+            background: rgba(247, 32, 122, 0.13);
+            border: 1px solid rgba(255, 105, 170, 0.3);
+
+            color: #ffe6f1;
+            font-size: 13px;
+            line-height: 2;
+
+            text-align: center;
+        }
+
+        .surprise-reveal.show {
+            display: block;
+            animation: revealSurprise 0.65s ease both;
+        }
+
+
+        /* =================================
+           ENDING SECTION
+        ================================= */
+
+        .surprises-ending {
+            text-align: center;
+            margin-top: 90px;
+            padding: 45px 20px;
+
+            border-radius: 25px;
+            background: rgba(35, 6, 24, 0.75);
+            border: 1px solid rgba(255, 105, 170, 0.22);
+        }
+
+        .surprises-ending h2 {
+            font-family: "Cormorant Garamond", serif;
+            color: #ff83b9;
+            font-size: clamp(28px, 5vw, 42px);
+        }
+
+        .surprises-ending p {
+            margin-top: 12px;
+            color: #e9d2df;
+            font-size: 14px;
+        }
+
+        .surprises-ending a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 32px;
+
+            border-radius: 40px;
+            text-decoration: none;
+
+            color: #fff;
+            background: linear-gradient(
+                135deg,
+                #fa2783,
+                #b9005b
+            );
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .surprises-ending a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(247, 32, 122, 0.4);
+        }
+
+
+        /* =================================
+           ANIMATIONS
+        ================================= */
+
+        @keyframes revealSurprise {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =================================
+           RESPONSIVE DESIGN
+        ================================= */
+
+        @media (max-width: 750px) {
+
+            .surprises-container {
+                padding-top: 135px;
+            }
+
+            .surprise-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .surprise-item {
+                padding: 35px 23px;
+            }
+
+            .surprises-heading small {
+                letter-spacing: 3px;
+            }
+
+            .surprises-ending {
+                margin-top: 60px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .surprises-container {
+                width: 90%;
+            }
+
+            .surprise-item-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 38px;
+            }
+
+            .surprise-item h2 {
+                font-size: 27px;
+            }
+
+        }
+
+
+        /* =====================================
+           SURPRISE PAGE MOBILE NAVIGATION
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .surprises-page .main-header {
+                position: sticky;
+                top: 0;
+                z-index: 9999;
+            }
+
+            .surprises-page .mobile-menu-toggle {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 5px;
+
+                width: 42px;
+                height: 42px;
+
+                padding: 8px;
+                border: 1px solid rgba(120, 100, 255, 0.5);
+                border-radius: 12px;
+
+                background: rgba(25, 20, 55, 0.8);
+                cursor: pointer;
+                z-index: 10001;
+            }
+
+            .surprises-page .mobile-menu-toggle span {
+                display: block;
+                width: 21px;
+                height: 2px;
+                border-radius: 5px;
+                background: #ffffff;
+                transition: 0.3s ease;
+            }
+
+            .surprises-page .navbar {
+                display: none;
+                flex-basis: 100%;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+
+                margin-top: 12px;
+                padding: 15px;
+
+                background: rgba(13, 12, 35, 0.97);
+                border: 1px solid rgba(120, 100, 255, 0.4);
+                border-radius: 16px;
+
+                position: relative;
+                z-index: 10000;
+            }
+
+            .surprises-page .navbar.active {
+                display: flex;
+            }
+
+            .surprises-page .navbar a {
+                display: block;
+                width: 100%;
+                padding: 11px 14px;
+                text-align: center;
+                border-radius: 10px;
+            }
+
+            .surprises-page .mobile-menu-toggle.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .surprises-page .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .surprises-page .mobile-menu-toggle.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .surprise-item,
+            .surprise-open-button,
+            .surprises-ending a {
+                transition: none;
+            }
+
+            .surprise-reveal.show {
+                animation: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="surprises-page">
+
+    <!-- FLOATING HEARTS -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <!-- BRAND IMAGE -->
+        <a href="../index.html" class="brand-logo">
+            <img src="../assets/nicholas-cynthia-logo.png"
+                 alt="Nicholas and Cynthia Logo">
+        </a>
+
+        <!-- TEXT LOGO -->
+        <a href="../index.html" class="logo">
+            Forever <span>♡</span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button class="mobile-menu-toggle"
+                id="mobileMenuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- NAVIGATION -->
+        <nav class="navbar" id="mainNav">
+
+            <a href="../index.html">Home</a>
+
+            <a href="letter.html">Love Letter</a>
+
+            <a href="memories.html">Memories</a>
+
+            <a href="reasons.html">Reasons</a>
+
+            <a href="flowers.html">Flowers 🌺</a>
+
+            <a href="surprise.html" class="active">Surprise 🎁</a>
+
+            <a href="birthday-film.html">Birthday Film</a>
+
+            <a href="birthday-cake.html">Make a Wish 🎂</a>
+
+            <a href="final-suprise.html">Final Surprise</a>
+
+        </nav>
+
+
+        <!-- MUSIC BUTTON -->
+        <button type="button"
+                id="musicToggle"
+                class="music-button"
+                aria-label="Play or pause music">
+
+            <span id="musicIcon">♫</span>
+
+            <span id="musicText">Play Music</span>
+
+        </button>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="surprises-container">
+
+
+        <!-- INTRODUCTION -->
+        <section class="surprises-heading">
+
+            <small>FOUR LITTLE GIFTS FROM MY HEART</small>
+
+            <h1>
+                Surprises for
+                <span>Cynthia</span>
+            </h1>
+
+            <p>
+                I have hidden a few beautiful messages for you.
+
+                Open each one and discover something special.
+
+                Every surprise comes with love, from the deepest
+                part of my heart.
+            </p>
+
+            <div class="heading-decoration">
+                ❀ ♡ ❀
+            </div>
+
+        </section>
+
+
+        <!-- SURPRISE CARDS -->
+        <section class="surprise-grid">
+
+
+            <!-- SURPRISE ONE -->
+            <article class="surprise-item">
+
+                <div class="surprise-item-icon">💖</div>
+
+                <h2>A Little Reminder</h2>
+
+                <p>
+                    A little reminder of how special you are.
+                </p>
+
+                <button
+                    type="button"
+                    class="surprise-open-button"
+                    data-surprise="reveal1"
+                    aria-expanded="false"
+                    aria-controls="reveal1">
+
+                    Open Surprise
+
+                </button>
+
+                <div class="surprise-reveal" id="reveal1">
+
+                    You are not just special on your birthday.
+
+                    You deserve to feel appreciated every single day.
+
+                    Your presence brings joy into my world. ❤️
+
+                </div>
+
+            </article>
+
+
+            <!-- SURPRISE TWO -->
+            <article class="surprise-item">
+
+                <div class="surprise-item-icon">🌹</div>
+
+                <h2>A Flower for You</h2>
+
+                <p>
+                    A flower for my beautiful person.
+                </p>
+
+                <button
+                    type="button"
+                    class="surprise-open-button"
+                    data-surprise="reveal2"
+                    aria-expanded="false"
+                    aria-controls="reveal2">
+
+                    Open Surprise
+
+                </button>
+
+                <div class="surprise-reveal" id="reveal2">
+
+                    If I could give you one flower for every
+                    reason you make me smile, you would have
+                    the most beautiful garden in the world. 🌸
+
+                </div>
+
+            </article>
+
+
+            <!-- SURPRISE THREE -->
+            <article class="surprise-item">
+
+                <div class="surprise-item-icon">✨</div>
+
+                <h2>A Wish for Your Future</h2>
+
+                <p>
+                    A wish for your beautiful future.
+                </p>
+
+                <button
+                    type="button"
+                    class="surprise-open-button"
+                    data-surprise="reveal3"
+                    aria-expanded="false"
+                    aria-controls="reveal3">
+
+                    Open Surprise
+
+                </button>
+
+                <div class="surprise-reveal" id="reveal3">
+
+                    May your dreams become reality.
+
+                    May every challenge make you stronger,
+                    and may happiness always find its way to you.
+
+                </div>
+
+            </article>
+
+
+            <!-- SURPRISE FOUR -->
+            <article class="surprise-item">
+
+                <div class="surprise-item-icon">💌</div>
+
+                <h2>Always Remember</h2>
+
+                <p>
+                    Something I want you to remember.
+                </p>
+
+                <button
+                    type="button"
+                    class="surprise-open-button"
+                    data-surprise="reveal4"
+                    aria-expanded="false"
+                    aria-controls="reveal4">
+
+                    Open Surprise
+
+                </button>
+
+                <div class="surprise-reveal" id="reveal4">
+
+                    Never forget how beautiful, valuable,
+                    and deserving of happiness you are.
+
+                    The world is brighter with you in it. ❤️
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- FINAL MESSAGE -->
+        <section class="surprises-ending">
+
+            <h2>
+                There Is Still More Waiting for You ❤️
+            </h2>
+
+            <p>
+                Are you ready for the final surprise?
+            </p>
+
+            <a href="final-suprise.html">
+                Discover ✨
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <p>
+            Made with ❤️ for someone truly special.
+        </p>
+
+        <span>
+            Forever & Always ♡
+        </span>
+
+    </footer>
+
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="../assets/romantic-song.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- MUSIC JAVASCRIPT -->
+    <script src="../js/music.js"></script>
+
+    <!-- MAIN ANIMATIONS AND MOBILE MENU -->
+    <script src="../js/main.js"></script>
+
+    <!-- SURPRISE INTERACTIONS -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const surpriseButtons = document.querySelectorAll(
+                ".surprise-open-button"
+            );
+
+            surpriseButtons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const targetId = button.dataset.surprise;
+                    const message = document.getElementById(targetId);
+
+                    if (!message) return;
+
+                    const isOpen = message.classList.contains("show");
+
+                    message.classList.toggle("show");
+
+                    button.setAttribute(
+                        "aria-expanded",
+                        String(!isOpen)
+                    );
+
+                    button.textContent = isOpen
+                        ? "Open Surprise"
+                        : "Close Surprise";
+
+                    if (!isOpen) {
+
+                        message.scrollIntoView({
+                            behavior: "smooth",
+                            block: "nearest"
+                        });
+
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

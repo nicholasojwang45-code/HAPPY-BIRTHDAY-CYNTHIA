@@ -1,0 +1,1644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#260d19">
+
+    <title>Make a Wish, Cynthia 🎂 | Happy Birthday</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =====================================
+           PREMIUM MUSIC CONTROL
+        ===================================== */
+
+        .cake-music-toggle {
+            position: fixed;
+            right: 24px;
+            bottom: 25px;
+            z-index: 9999;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+
+            min-width: 155px;
+            padding: 14px 21px;
+
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+
+            background: linear-gradient(
+                135deg,
+                #f7b5d0,
+                #b83270,
+                #7d174c
+            );
+
+            color: white;
+
+            font-family: "Poppins", sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 20px rgba(184, 50, 112, 0.4),
+                0 0 15px rgba(255, 192, 203, 0.25);
+
+            transition: all 0.3s ease;
+        }
+
+        .cake-music-toggle:hover {
+            transform: translateY(-4px) scale(1.05);
+
+            box-shadow:
+                0 10px 28px rgba(184, 50, 112, 0.6),
+                0 0 20px rgba(255, 192, 203, 0.4);
+        }
+
+        .cake-music-toggle:active {
+            transform: scale(0.96);
+        }
+
+        #cakeMusicIcon {
+            font-size: 17px;
+        }
+
+        #cakeMusicText {
+            white-space: nowrap;
+        }
+
+
+        /* =====================================
+           CAKE PAGE BACKGROUND
+        ===================================== */
+
+        .cake-page {
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding: 35px 18px 90px;
+            color: #fff;
+
+            background:
+                linear-gradient(
+                    rgba(24, 5, 17, .77),
+                    rgba(20, 5, 16, .88)
+                ),
+                url("../assets/background-cake.jpg")
+                center/cover fixed;
+        }
+
+        .cake-page::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(255, 151, 192, .13),
+                    transparent 65%
+                );
+        }
+
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .cake-header {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            margin: 35px auto 30px;
+            max-width: 850px;
+        }
+
+        .cake-header .brand-logo {
+            display: flex;
+            width: 85px;
+            height: 58px;
+            margin: 0 auto 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cake-header .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .cake-eyebrow {
+            color: #ffb4d0;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        .cake-header h1 {
+            margin: 14px 0;
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.05;
+            color: #fff0f6;
+        }
+
+        .cake-header h1 span {
+            display: block;
+            color: #ff9fc4;
+            font-style: italic;
+        }
+
+        .cake-header p {
+            max-width: 580px;
+            margin: 15px auto;
+            color: #f5dce7;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+
+        /* =====================================
+           CAKE PAGE NAVIGATION
+        ===================================== */
+
+        .cake-header .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px auto 28px;
+        }
+
+        .cake-header .navbar a {
+            color: #ffe5f0;
+            text-decoration: none;
+            font-size: 11px;
+            padding: 9px 13px;
+            border: 1px solid rgba(255, 190, 218, .15);
+            border-radius: 30px;
+            transition: .3s ease;
+        }
+
+        .cake-header .navbar a:hover,
+        .cake-header .navbar a.active {
+            color: #fff;
+            background: rgba(184, 50, 112, .4);
+            border-color: rgba(255, 159, 196, .65);
+            box-shadow: 0 0 15px rgba(255, 159, 196, .15);
+        }
+
+        .cake-mobile-menu-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            padding: 9px;
+            margin: 0 auto 15px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid rgba(255, 159, 196, .55);
+            border-radius: 12px;
+            background: rgba(48, 13, 34, .8);
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .cake-mobile-menu-toggle span {
+            display: block;
+            width: 21px;
+            height: 2px;
+            border-radius: 5px;
+            background: #fff;
+            transition: .3s ease;
+        }
+
+        .cake-mobile-menu-toggle:hover {
+            background: rgba(184, 50, 112, .55);
+            box-shadow: 0 0 18px rgba(255, 159, 196, .2);
+        }
+
+        .cake-mobile-menu-toggle.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .cake-mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .cake-mobile-menu-toggle.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+
+        /* =====================================
+           WISH AREA
+        ===================================== */
+
+        .wish-area {
+            position: relative;
+            z-index: 4;
+
+            width: min(620px, 100%);
+            margin: 25px auto 45px;
+            padding: 25px;
+
+            text-align: center;
+
+            border: 1px solid rgba(255, 190, 218, .3);
+            border-radius: 22px;
+
+            background: rgba(48, 13, 34, .65);
+
+            box-shadow:
+                0 15px 55px rgba(0, 0, 0, .25);
+
+            backdrop-filter: blur(12px);
+        }
+
+        .wish-area h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 30px;
+            color: #ffd0e2;
+            margin-bottom: 8px;
+        }
+
+        .wish-area p {
+            color: #ead0dc;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        #birthdayWish {
+            width: 100%;
+            min-height: 105px;
+            resize: vertical;
+
+            padding: 15px;
+
+            border: 1px solid rgba(255, 178, 211, .4);
+            border-radius: 13px;
+            outline: none;
+
+            color: #fff;
+            background: rgba(255, 255, 255, .08);
+
+            font: 13px "Poppins", sans-serif;
+        }
+
+        #birthdayWish::placeholder {
+            color: #d5aebe;
+        }
+
+        #birthdayWish:focus {
+            border-color: #ff9fc4;
+
+            box-shadow:
+                0 0 0 3px rgba(255, 159, 196, .12);
+        }
+
+
+        /* =====================================
+           BUTTONS
+        ===================================== */
+
+        .wish-button,
+        .blow-button {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 13px 27px;
+
+            border: 0;
+            border-radius: 40px;
+
+            color: #3b1028;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffe0ec,
+                    #ff9fc4
+                );
+
+            font: 600 12px "Poppins", sans-serif;
+            letter-spacing: 1px;
+
+            cursor: pointer;
+            transition: .3s ease;
+
+            box-shadow:
+                0 8px 25px rgba(255, 115, 169, .2);
+        }
+
+        .wish-button:hover,
+        .blow-button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 30px rgba(255, 115, 169, .35);
+        }
+
+
+        /* =====================================
+           DISPLAYED WISH
+        ===================================== */
+
+        .displayed-wish {
+            display: none;
+
+            width: min(700px, 100%);
+
+            position: relative;
+            z-index: 4;
+
+            margin: 0 auto 35px;
+            padding: 25px 30px;
+
+            text-align: center;
+
+            border: 1px solid rgba(255, 205, 225, .5);
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 222, 237, .19),
+                    rgba(91, 24, 60, .55)
+                );
+
+            box-shadow:
+                0 0 35px rgba(255, 142, 190, .2);
+
+            animation: wishAppear 1s ease both;
+        }
+
+        .displayed-wish.show {
+            display: block;
+        }
+
+        .displayed-wish .wish-label {
+            color: #ffb8d3;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .displayed-wish h2 {
+            margin: 10px 0;
+
+            color: #ffe0ec;
+
+            font:
+                italic 600 clamp(27px, 5vw, 42px)
+                "Cormorant Garamond", serif;
+        }
+
+        .displayed-wish p {
+            color: white;
+            font: 14px/1.9 "Poppins", sans-serif;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+
+        /* =====================================
+           CAKE STAGE
+        ===================================== */
+
+        .cake-stage {
+            position: relative;
+            z-index: 2;
+
+            width: min(650px, 100%);
+            min-height: 390px;
+
+            margin: 0 auto;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+
+            padding-top: 50px;
+        }
+
+        .cake-glow {
+            position: absolute;
+            bottom: 35px;
+
+            width: 90%;
+            height: 190px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 111, 166, .16);
+
+            filter: blur(55px);
+            pointer-events: none;
+        }
+
+        .cake {
+            position: relative;
+
+            width: min(390px, 82vw);
+            height: 240px;
+
+            z-index: 2;
+        }
+
+
+        /* =====================================
+           CAKE TOP
+        ===================================== */
+
+        .cake-top {
+            position: absolute;
+            top: 42px;
+            left: 5%;
+
+            width: 90%;
+            height: 65px;
+
+            border-radius: 50%;
+            z-index: 4;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #fff0f4,
+                    #f6b7cf
+                );
+
+            border: 3px solid #ffe4ee;
+
+            box-shadow:
+                inset 0 -8px 0 rgba(212, 112, 153, .18);
+        }
+
+        .cake-top::after {
+            content: "Happy Birthday Cynthia";
+
+            position: absolute;
+            top: 17px;
+            left: 0;
+
+            width: 100%;
+
+            text-align: center;
+
+            color: #9b315d;
+
+            font:
+                italic 600 clamp(13px, 3vw, 19px)
+                "Cormorant Garamond", serif;
+
+            text-shadow: 0 1px 1px white;
+        }
+
+        .cake-upper {
+            position: absolute;
+            top: 73px;
+            left: 5%;
+
+            width: 90%;
+            height: 85px;
+
+            border-radius: 0 0 23px 23px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #d86b9b,
+                    #ffb2cf 48%,
+                    #d76b9a
+                );
+
+            box-shadow:
+                inset 0 -9px 0 rgba(126, 31, 76, .16);
+        }
+
+        .cake-upper::before {
+            content: "";
+
+            position: absolute;
+            top: -5px;
+            left: 0;
+
+            width: 100%;
+            height: 22px;
+
+            border-radius: 50%;
+            background: #fff0f5;
+        }
+
+        .cake-drips {
+            position: absolute;
+            top: 88px;
+            left: 9%;
+
+            width: 82%;
+            height: 35px;
+
+            z-index: 5;
+
+            background:
+                radial-gradient(
+                    ellipse 14px 20px at 10% 0,
+                    #fff0f5 98%,
+                    transparent 100%
+                ),
+                radial-gradient(
+                    ellipse 13px 24px at 32% 0,
+                    #fff0f5 98%,
+                    transparent 100%
+                ),
+                radial-gradient(
+                    ellipse 14px 17px at 55% 0,
+                    #fff0f5 98%,
+                    transparent 100%
+                ),
+                radial-gradient(
+                    ellipse 13px 24px at 78% 0,
+                    #fff0f5 98%,
+                    transparent 100%
+                );
+        }
+
+        .cake-lower {
+            position: absolute;
+            top: 151px;
+            left: 0;
+
+            width: 100%;
+            height: 75px;
+
+            border-radius: 0 0 35px 35px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #a93c70,
+                    #ed8db5 50%,
+                    #a93c70
+                );
+
+            box-shadow:
+                inset 0 -10px 0 rgba(88, 20, 55, .2);
+        }
+
+        .cake-lower::before {
+            content: "";
+
+            position: absolute;
+            top: -12px;
+            left: 0;
+
+            width: 100%;
+            height: 28px;
+
+            border-radius: 50%;
+            background: #ffe4ef;
+        }
+
+        .cake-plate {
+            position: absolute;
+            bottom: -3px;
+            left: -7%;
+
+            width: 114%;
+            height: 22px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(#fff, #e8b6ca);
+
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, .35);
+        }
+
+        .cake-decoration {
+            position: absolute;
+            z-index: 7;
+
+            top: 130px;
+
+            width: 100%;
+
+            text-align: center;
+
+            font-size: 22px;
+            letter-spacing: 12px;
+        }
+
+
+        /* =====================================
+           CANDLES AND FLAMES
+        ===================================== */
+
+        .candles {
+            position: absolute;
+            z-index: 8;
+
+            top: 0;
+            left: 50%;
+
+            width: 76%;
+
+            transform: translateX(-50%);
+
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .candle {
+            position: relative;
+
+            width: 13px;
+            height: 60px;
+
+            border-radius: 5px 5px 2px 2px;
+
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    #fff2a9 0 7px,
+                    #e98bb2 7px 14px
+                );
+
+            box-shadow:
+                0 0 8px rgba(255, 220, 150, .25);
+        }
+
+        .wick {
+            position: absolute;
+            top: -7px;
+            left: 5px;
+
+            width: 3px;
+            height: 9px;
+
+            border-radius: 2px;
+            background: #38202b;
+        }
+
+        .flame {
+            position: absolute;
+            top: -28px;
+            left: 1px;
+
+            width: 12px;
+            height: 23px;
+
+            border-radius: 50% 50% 45% 45%;
+
+            background:
+                radial-gradient(
+                    ellipse at 50% 70%,
+                    #fffbd1 0 18%,
+                    #ffcf55 35%,
+                    #ff762b 75%
+                );
+
+            box-shadow:
+                0 0 12px #ffb33f,
+                0 0 26px rgba(255, 157, 52, .65);
+
+            transform-origin: center bottom;
+
+            animation:
+                flameFlicker .75s ease-in-out infinite alternate;
+        }
+
+        .smoke {
+            position: absolute;
+            top: -36px;
+            left: 1px;
+
+            width: 12px;
+            height: 12px;
+
+            opacity: 0;
+
+            border-radius: 50%;
+
+            background: rgba(220, 215, 221, .7);
+
+            filter: blur(3px);
+        }
+
+        .cake-stage.blown .flame {
+            display: none;
+        }
+
+        .cake-stage.blown .smoke {
+            animation: smokeRise 2.5s ease-out forwards;
+        }
+
+
+        /* =====================================
+           BLOW BUTTON
+        ===================================== */
+
+        .blow-button {
+            position: relative;
+            z-index: 5;
+            margin-top: 45px;
+        }
+
+        .blow-button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+
+        /* =====================================
+           CELEBRATION MESSAGE
+        ===================================== */
+
+        .celebration-message {
+            display: none;
+
+            position: relative;
+            z-index: 4;
+
+            margin: 35px auto 0;
+
+            text-align: center;
+
+            animation: wishAppear 1s ease both;
+        }
+
+        .celebration-message.show {
+            display: block;
+        }
+
+        .celebration-message h2 {
+            color: #ffd0e2;
+
+            font:
+                italic 600 clamp(35px, 6vw, 55px)
+                "Cormorant Garamond", serif;
+        }
+
+        .celebration-message p {
+            color: #f6dbe7;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+
+        /* =====================================
+           FLOWER RAIN
+        ===================================== */
+
+        .flower-rain {
+            position: fixed;
+            inset: 0;
+
+            z-index: 20;
+
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .falling-flower {
+            position: absolute;
+            top: -55px;
+
+            animation: flowerFall linear forwards;
+
+            will-change: transform;
+
+            filter:
+                drop-shadow(
+                    0 3px 5px rgba(0, 0, 0, .2)
+                );
+        }
+
+
+        /* =====================================
+           BACK TO HOME
+        ===================================== */
+
+        .cake-back-link {
+            display: block;
+
+            position: relative;
+            z-index: 4;
+
+            width: fit-content;
+
+            margin: 45px auto 0;
+
+            color: #ffd2e4;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .cake-back-link:hover {
+            color: white;
+        }
+
+
+        /* =====================================
+           ANIMATIONS
+        ===================================== */
+
+        @keyframes flameFlicker {
+            from {
+                transform: rotate(-5deg) scale(.95);
+            }
+
+            to {
+                transform: rotate(5deg) scale(1.08);
+            }
+        }
+
+        @keyframes smokeRise {
+            0% {
+                opacity: .8;
+                transform: translate(0, 0) scale(.7);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(12px, -65px) scale(3);
+            }
+        }
+
+        @keyframes flowerFall {
+            to {
+                transform:
+                    translate3d(
+                        var(--drift),
+                        110vh,
+                        0
+                    )
+                    rotate(760deg);
+            }
+        }
+
+        @keyframes wishAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+
+        /* =====================================
+           MOBILE RESPONSIVENESS
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .cake-header {
+                margin-top: 20px;
+            }
+
+            .cake-mobile-menu-toggle {
+                display: flex;
+            }
+
+            .cake-header .navbar {
+                display: none;
+                width: min(420px, 100%);
+                margin: 0 auto 25px;
+                padding: 15px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+
+                border: 1px solid rgba(255, 159, 196, .3);
+                border-radius: 18px;
+
+                background: rgba(35, 8, 26, .97);
+
+                box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+            }
+
+            .cake-header .navbar.active {
+                display: flex;
+                animation: wishAppear .3s ease both;
+            }
+
+            .cake-header .navbar a {
+                display: block;
+                width: 100%;
+                padding: 12px 15px;
+                text-align: center;
+                border-radius: 10px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .cake-page {
+                padding: 20px 13px 75px;
+                background-attachment: scroll;
+            }
+
+            .cake-header {
+                margin-top: 20px;
+            }
+
+            .cake-header .brand-logo {
+                width: 65px;
+                height: 48px;
+            }
+
+            .cake-eyebrow {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .cake-header p {
+                font-size: 12px;
+            }
+
+            .wish-area {
+                padding: 20px 16px;
+            }
+
+            .cake-stage {
+                min-height: 330px;
+            }
+
+            .cake {
+                transform: scale(.88);
+                transform-origin: bottom center;
+            }
+
+            .blow-button {
+                margin-top: 30px;
+            }
+
+            .cake-music-toggle {
+                right: 15px;
+                bottom: 18px;
+
+                min-width: 140px;
+                padding: 12px 17px;
+
+                font-size: 10px;
+            }
+
+        }
+
+
+        /* =====================================
+           REDUCED MOTION ACCESSIBILITY
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="cake-page">
+
+
+    <!-- PREMIUM MUSIC BUTTON -->
+
+    <button
+        id="cakeMusicToggle"
+        class="cake-music-toggle"
+        type="button"
+        aria-label="Play birthday music"
+        title="Play or pause birthday music">
+
+        <span id="cakeMusicIcon">▶</span>
+        <span id="cakeMusicText">PLAY MUSIC</span>
+
+    </button>
+
+
+    <!-- FLOWER CONTAINER -->
+
+    <div
+        class="flower-rain"
+        id="flowerRain"
+        aria-hidden="true">
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header class="cake-header">
+
+        <a href="../index.html" class="brand-logo">
+
+            <img
+                src="../assets/nicholas-cynthia-logo.png"
+                alt="Nicholas and Cynthia Logo">
+
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button
+            class="cake-mobile-menu-toggle"
+            id="mobileMenuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mainNav">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navbar" id="mainNav" aria-label="Main navigation">
+
+            <a href="../index.html">Home</a>
+
+            <a href="letter.html">Love Letter</a>
+
+            <a href="memories.html">Memories</a>
+
+            <a href="reasons.html">Reasons</a>
+
+            <a href="birthday-film.html">Birthday Film</a>
+
+            <a href="flowers.html">Flowers 🌺</a>
+
+            <a href="surprise.html">Surprise</a>
+
+            <a href="birthday-cake.html" class="active" aria-current="page">
+                Make a Wish 🎂
+            </a>
+
+            <a href="final-suprise.html">Final Surprise</a>
+
+        </nav>
+
+
+        <span class="cake-eyebrow">
+            A LITTLE MOMENT MADE JUST FOR YOU
+        </span>
+
+        <h1>
+            Close Your Eyes,
+            <span>Make a Wish, Cynthia</span>
+        </h1>
+
+        <p>
+            Another beautiful year, another chapter of your life.
+            Before you blow out these candles, take a moment to wish
+            for everything your heart desires.
+        </p>
+
+    </header>
+
+
+    <!-- BIRTHDAY WISH FORM -->
+
+    <section class="wish-area" id="wishArea">
+
+        <h2>Your Birthday Wish ✨</h2>
+
+        <p>
+            Write down the wish you are making for this new chapter.
+            Keep it close to your heart.
+        </p>
+
+        <textarea
+            id="birthdayWish"
+            maxlength="500"
+            placeholder="Dear universe, this year I wish for..."
+            aria-label="Write your birthday wish">
+        </textarea>
+
+        <button
+            class="wish-button"
+            id="showWishButton"
+            type="button">
+
+            SAVE MY WISH ♡
+
+        </button>
+
+    </section>
+
+
+    <!-- DISPLAYED WISH -->
+
+    <section
+        class="displayed-wish"
+        id="displayedWish"
+        aria-live="polite">
+
+        <span class="wish-label">
+            A Wish From Your Heart
+        </span>
+
+        <h2>Cynthia's Birthday Wish ✨</h2>
+
+        <p id="wishOutput"></p>
+
+        <div style="margin-top: 13px; color: #ffc2dc; font-size: 22px;">
+            ✧ ♡ ✧
+        </div>
+
+    </section>
+
+
+    <!-- BIRTHDAY CAKE -->
+
+    <section class="cake-stage" id="cakeStage">
+
+        <div class="cake-glow"></div>
+
+        <div class="cake">
+
+            <!-- CANDLES -->
+
+            <div class="candles">
+
+                <div class="candle">
+                    <span class="wick"></span>
+                    <span class="flame"></span>
+                    <span class="smoke"></span>
+                </div>
+
+                <div class="candle">
+                    <span class="wick"></span>
+                    <span class="flame"></span>
+                    <span class="smoke"></span>
+                </div>
+
+                <div class="candle">
+                    <span class="wick"></span>
+                    <span class="flame"></span>
+                    <span class="smoke"></span>
+                </div>
+
+                <div class="candle">
+                    <span class="wick"></span>
+                    <span class="flame"></span>
+                    <span class="smoke"></span>
+                </div>
+
+                <div class="candle">
+                    <span class="wick"></span>
+                    <span class="flame"></span>
+                    <span class="smoke"></span>
+                </div>
+
+            </div>
+
+
+            <!-- CAKE BODY -->
+
+            <div class="cake-top"></div>
+            <div class="cake-upper"></div>
+            <div class="cake-drips"></div>
+            <div class="cake-lower"></div>
+
+            <div class="cake-decoration">
+                ✿ ♡ ✿
+            </div>
+
+            <div class="cake-plate"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BLOW CANDLES BUTTON -->
+
+    <div style="text-align: center; position: relative; z-index: 4;">
+
+        <button
+            class="blow-button"
+            id="blowCandlesButton"
+            type="button"
+            disabled>
+
+            BLOW THE CANDLES 🎂
+
+        </button>
+
+    </div>
+
+
+    <!-- CELEBRATION MESSAGE -->
+
+    <section
+        class="celebration-message"
+        id="celebrationMessage"
+        aria-live="polite">
+
+        <h2>
+            Happy Birthday, Cynthia! ❤️
+        </h2>
+
+        <p>
+            May every beautiful wish in your heart find its way into your life.
+            May this new chapter bring you love, laughter, peace and endless reasons to smile.
+        </p>
+
+        <p style="margin-top: 14px; color: #ffb8d3;">
+            You deserve all the beautiful things in this world. 🌹
+        </p>
+
+    </section>
+
+
+    <!-- BACK TO HOME -->
+
+    <a href="../index.html" class="cake-back-link">
+        BACK TO HOME
+    </a>
+
+
+    <!-- BIRTHDAY SONG -->
+
+    <audio id="birthdaySong" preload="auto">
+
+        <source
+            src="../assets/happy-birthday.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ===================================== -->
+
+    <script>
+
+        // =====================================
+        // SELECT HTML ELEMENTS
+        // =====================================
+
+        const wishInput =
+            document.getElementById("birthdayWish");
+
+        const showWishButton =
+            document.getElementById("showWishButton");
+
+        const displayedWish =
+            document.getElementById("displayedWish");
+
+        const wishOutput =
+            document.getElementById("wishOutput");
+
+        const blowButton =
+            document.getElementById("blowCandlesButton");
+
+        const cakeStage =
+            document.getElementById("cakeStage");
+
+        const celebrationMessage =
+            document.getElementById("celebrationMessage");
+
+        const flowerRain =
+            document.getElementById("flowerRain");
+
+        const birthdaySong =
+            document.getElementById("birthdaySong");
+
+        const cakeMusicToggle =
+            document.getElementById("cakeMusicToggle");
+
+        const cakeMusicIcon =
+            document.getElementById("cakeMusicIcon");
+
+        const cakeMusicText =
+            document.getElementById("cakeMusicText");
+
+
+        let candlesBlown = false;
+
+
+        // =====================================
+        // SAVE AND DISPLAY CYNTHIA'S WISH
+        // =====================================
+
+        showWishButton.addEventListener("click", function () {
+
+            const wish = wishInput.value.trim();
+
+            if (!wish) {
+
+                wishInput.focus();
+
+                wishInput.placeholder =
+                    "Write your beautiful wish first, Cynthia ❤️";
+
+                return;
+
+            }
+
+            wishOutput.textContent = wish;
+
+            displayedWish.classList.add("show");
+
+            blowButton.disabled = false;
+
+            showWishButton.textContent =
+                "WISH SAVED ♡";
+
+            displayedWish.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        });
+
+
+        // =====================================
+        // CREATE FALLING FLOWERS
+        // =====================================
+
+        function createFlowerRain() {
+
+            const flowers = [
+                "🌸",
+                "🌹",
+                "🌺",
+                "🌷",
+                "💮",
+                "🌼",
+                "🌻",
+                "💐"
+            ];
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            const totalFlowers = reducedMotion ? 15 : 75;
+
+            for (let i = 0; i < totalFlowers; i++) {
+
+                const flower =
+                    document.createElement("span");
+
+                flower.className =
+                    "falling-flower";
+
+                flower.textContent =
+                    flowers[
+                        Math.floor(
+                            Math.random() * flowers.length
+                        )
+                    ];
+
+                flower.style.left =
+                    Math.random() * 100 + "%";
+
+                flower.style.fontSize =
+                    (18 + Math.random() * 20) + "px";
+
+                flower.style.animationDuration =
+                    (reducedMotion
+                        ? 3
+                        : 4 + Math.random() * 5
+                    ) + "s";
+
+                flower.style.animationDelay =
+                    (Math.random() * 3) + "s";
+
+                flower.style.setProperty(
+                    "--drift",
+                    (Math.random() * 180 - 90) + "px"
+                );
+
+                flowerRain.appendChild(flower);
+
+                flower.addEventListener(
+                    "animationend",
+                    function () {
+                        flower.remove();
+                    }
+                );
+
+            }
+
+        }
+
+
+        // =====================================
+        // UPDATE PLAY / PAUSE BUTTON
+        // =====================================
+
+        function updateCakeMusicButton() {
+
+            if (birthdaySong.paused) {
+
+                cakeMusicIcon.textContent = "▶";
+
+                cakeMusicText.textContent =
+                    "PLAY MUSIC";
+
+                cakeMusicToggle.setAttribute(
+                    "aria-label",
+                    "Play birthday music"
+                );
+
+            } else {
+
+                cakeMusicIcon.textContent = "Ⅱ";
+
+                cakeMusicText.textContent =
+                    "PAUSE MUSIC";
+
+                cakeMusicToggle.setAttribute(
+                    "aria-label",
+                    "Pause birthday music"
+                );
+
+            }
+
+        }
+
+
+        // =====================================
+        // CUSTOM PLAY / PAUSE BUTTON
+        // =====================================
+
+        cakeMusicToggle.addEventListener(
+            "click",
+            function () {
+
+                if (birthdaySong.paused) {
+
+                    birthdaySong.play().catch(
+                        function (error) {
+
+                            console.error(
+                                "Music playback error:",
+                                error
+                            );
+
+                        }
+                    );
+
+                } else {
+
+                    birthdaySong.pause();
+
+                }
+
+            }
+        );
+
+
+        // Keep the button synchronized with audio
+
+        birthdaySong.addEventListener(
+            "play",
+            updateCakeMusicButton
+        );
+
+        birthdaySong.addEventListener(
+            "pause",
+            updateCakeMusicButton
+        );
+
+        birthdaySong.addEventListener(
+            "ended",
+            updateCakeMusicButton
+        );
+
+
+        // =====================================
+        // BLOW CANDLES AND START CELEBRATION
+        // =====================================
+
+        blowButton.addEventListener(
+            "click",
+            function () {
+
+                if (candlesBlown || blowButton.disabled) {
+                    return;
+                }
+
+                candlesBlown = true;
+
+
+                // 1. Extinguish the candle flames
+
+                cakeStage.classList.add("blown");
+
+
+                // 2. Disable the blow button
+
+                blowButton.disabled = true;
+
+                blowButton.textContent =
+                    "YOUR WISH IS IN THE UNIVERSE ✨";
+
+
+                // 3. Display celebration message
+
+                celebrationMessage.classList.add("show");
+
+
+                // 4. Start birthday song immediately
+
+                birthdaySong.pause();
+
+                birthdaySong.currentTime = 0;
+
+                birthdaySong.volume = 1;
+
+                birthdaySong.play().catch(
+                    function (error) {
+
+                        console.error(
+                            "Birthday song playback failed:",
+                            error
+                        );
+
+                        updateCakeMusicButton();
+
+                    }
+                );
+
+
+                // 5. Start flower rain
+
+                createFlowerRain();
+
+
+                // 6. Update music button
+
+                updateCakeMusicButton();
+
+
+                // 7. Scroll to celebration message
+
+                celebrationMessage.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+        );
+
+
+        // =====================================
+        // INITIAL MUSIC BUTTON STATE
+        // =====================================
+
+        updateCakeMusicButton();
+
+    </script>
+
+    <!-- SHARED MAIN SCRIPT: MOBILE NAVIGATION -->
+
+    <script src="../js/main.js"></script>
+
+</body>
+
+</html>

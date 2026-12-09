@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#170b18">
+    <meta name="description" content="A beautiful birthday film created especially for Cynthia.">
+
+    <title>Cynthia's Birthday Film | Happy Birthday</title>
+
+    <!-- MAIN STYLESHEETS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/video.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- PAGE-SPECIFIC DESIGN -->
+    <style>
+
+        :root {
+            --film-pink: #f5a6c8;
+            --film-light: #ffe5f0;
+            --film-gold: #e8c68d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body.birthday-film-page {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: #170b18;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .birthday-film-page .main-header {
+            position: relative;
+            z-index: 20;
+
+            background:
+                linear-gradient(
+                    rgba(20, 8, 22, 0.75),
+                    rgba(20, 8, 22, 0.88)
+                ),
+                url("../assets/images/header-flower.jpg") center 45% / cover;
+
+            border-bottom: 1px solid rgba(245, 166, 200, 0.2);
+        }
+
+        .birthday-film-page .navbar a.active {
+            color: var(--film-pink);
+        }
+
+        .birthday-film-page .logo span {
+            color: var(--film-pink);
+        }
+
+        /* =====================================
+           FILM CONTAINER
+        ===================================== */
+
+        .film-container {
+            position: relative;
+
+            min-height: calc(100vh - 80px);
+            min-height: calc(100svh - 80px);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 100px 25px;
+
+            overflow: hidden;
+            isolation: isolate;
+
+            background:
+                linear-gradient(
+                    rgba(15, 5, 17, 0.7),
+                    rgba(15, 5, 17, 0.8)
+                ),
+                url("../assets/images/background-image.jpg") center/cover;
+        }
+
+        /* =====================================
+           BACKGROUND VIDEO
+        ===================================== */
+
+        .birthday-video {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            z-index: -2;
+        }
+
+        /* =====================================
+           VIDEO OVERLAY
+        ===================================== */
+
+        .film-overlay {
+            position: absolute;
+            inset: 0;
+
+            z-index: -1;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(12, 5, 16, 0.88),
+                    rgba(22, 7, 20, 0.55),
+                    rgba(12, 5, 16, 0.8)
+                );
+        }
+
+        /* =====================================
+           FILM CONTENT
+        ===================================== */
+
+        .film-content {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 850px;
+
+            text-align: center;
+
+            margin: auto;
+        }
+
+        .film-subtitle {
+            color: var(--film-gold);
+
+            font-size: 10px;
+            font-weight: 500;
+
+            letter-spacing: 5px;
+            line-height: 2;
+
+            margin-bottom: 25px;
+        }
+
+        .film-content h1 {
+            font-family: 'Cormorant Garamond', serif;
+
+            font-size: clamp(55px, 10vw, 110px);
+            font-weight: 400;
+
+            line-height: 1.05;
+
+            margin: 15px 0 25px;
+        }
+
+        .film-content h1 span {
+            color: var(--film-pink);
+
+            font-style: italic;
+
+            text-shadow: 0 0 30px rgba(245, 166, 200, 0.4);
+        }
+
+        .film-divider {
+            width: 75px;
+            height: 2px;
+
+            margin: 30px auto;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--film-pink),
+                transparent
+            );
+        }
+
+        .film-message {
+            max-width: 650px;
+
+            margin: auto;
+
+            color: rgba(255, 245, 250, 0.88);
+
+            font-size: 14px;
+            font-weight: 300;
+
+            line-height: 2.1;
+        }
+
+        .film-signature {
+            margin: 30px 0;
+
+            color: var(--film-pink);
+
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-style: italic;
+        }
+
+        /* =====================================
+           BUTTON
+        ===================================== */
+
+        .film-button {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 16px 32px;
+
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 50px;
+
+            color: #27131f;
+
+            background: linear-gradient(
+                135deg,
+                #f8c2d9,
+                #e9a0c1
+            );
+
+            text-decoration: none;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            letter-spacing: 0.5px;
+
+            transition: 0.35s ease;
+
+            box-shadow: 0 10px 35px rgba(226, 120, 169, 0.25);
+        }
+
+        .film-button:hover {
+            transform: translateY(-5px);
+
+            box-shadow: 0 15px 40px rgba(226, 120, 169, 0.45);
+        }
+
+        .film-button:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 5px;
+        }
+
+        /* =====================================
+           BOTTOM TEXT
+        ===================================== */
+
+        .film-bottom-text {
+            position: absolute;
+
+            bottom: 25px;
+            left: 0;
+
+            width: 100%;
+
+            padding: 0 15px;
+
+            text-align: center;
+
+            color: rgba(255,255,255,0.7);
+
+            font-size: 9px;
+            letter-spacing: 4px;
+
+            z-index: 3;
+        }
+
+        /* =====================================
+           DECORATIVE HEARTS
+        ===================================== */
+
+        .film-heart {
+            position: absolute;
+
+            color: rgba(245, 166, 200, 0.5);
+
+            pointer-events: none;
+
+            animation: filmFloat 5s ease-in-out infinite;
+
+            z-index: 1;
+        }
+
+        .film-heart.one {
+            top: 18%;
+            left: 12%;
+
+            font-size: 25px;
+        }
+
+        .film-heart.two {
+            right: 12%;
+            bottom: 20%;
+
+            font-size: 30px;
+
+            animation-delay: 1.5s;
+        }
+
+        @keyframes filmFloat {
+
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateY(-18px);
+                opacity: 0.9;
+            }
+
+        }
+
+        /* =====================================
+           MOBILE NAVIGATION
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .birthday-film-page .main-header {
+                position: sticky;
+                top: 0;
+                z-index: 9999;
+
+                display: flex;
+                flex-wrap: wrap;
+
+                align-items: center;
+                justify-content: space-between;
+
+                padding: 12px 4%;
+            }
+
+            .birthday-film-page .mobile-menu-toggle {
+                display: flex;
+
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+
+                gap: 5px;
+
+                width: 42px;
+                height: 42px;
+
+                padding: 8px;
+
+                border: 1px solid rgba(245, 166, 200, 0.5);
+                border-radius: 12px;
+
+                background: rgba(25, 13, 25, 0.85);
+
+                cursor: pointer;
+
+                z-index: 10001;
+            }
+
+            .birthday-film-page .mobile-menu-toggle span {
+                display: block;
+
+                width: 21px;
+                height: 2px;
+
+                border-radius: 5px;
+
+                background: white;
+
+                transition: 0.3s ease;
+            }
+
+            .birthday-film-page .navbar {
+                display: none;
+
+                flex-basis: 100%;
+                width: 100%;
+
+                flex-direction: column;
+                align-items: stretch;
+
+                gap: 8px;
+
+                margin-top: 12px;
+                padding: 15px;
+
+                background: rgba(20, 8, 22, 0.98);
+
+                border: 1px solid rgba(245, 166, 200, 0.3);
+                border-radius: 16px;
+
+                position: relative;
+                z-index: 10000;
+            }
+
+            .birthday-film-page .navbar.active {
+                display: flex;
+            }
+
+            .birthday-film-page .navbar a {
+                display: block;
+                width: 100%;
+
+                padding: 12px 14px;
+
+                text-align: center;
+
+                border-radius: 10px;
+            }
+
+            .birthday-film-page .navbar a:hover,
+            .birthday-film-page .navbar a.active {
+                color: var(--film-pink);
+                background: rgba(245, 166, 200, 0.12);
+            }
+
+            /* Animated hamburger icon */
+
+            .birthday-film-page .mobile-menu-toggle.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .birthday-film-page .mobile-menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .birthday-film-page .mobile-menu-toggle.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+        }
+
+        /* =====================================
+           MOBILE FILM CONTENT
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .film-container {
+                min-height: 85vh;
+                min-height: 85svh;
+
+                padding: 90px 20px 100px;
+            }
+
+            .film-subtitle {
+                font-size: 8px;
+                letter-spacing: 3px;
+            }
+
+            .film-message {
+                font-size: 12px;
+                line-height: 2;
+            }
+
+            .film-signature {
+                font-size: 25px;
+            }
+
+            .film-button {
+                padding: 14px 25px;
+                font-size: 10px;
+            }
+
+            .film-bottom-text {
+                font-size: 7px;
+                letter-spacing: 2px;
+            }
+
+            .film-heart.one {
+                left: 5%;
+            }
+
+            .film-heart.two {
+                right: 5%;
+            }
+
+        }
+
+        /* =====================================
+           SMALL MOBILE SCREENS
+        ===================================== */
+
+        @media (max-width: 420px) {
+
+            .birthday-film-page .main-header {
+                gap: 8px;
+            }
+
+            .birthday-film-page .logo {
+                font-size: 12px;
+            }
+
+            .birthday-film-page .music-button {
+                padding: 8px 10px;
+                font-size: 10px;
+            }
+
+        }
+
+        /* =====================================
+           REDUCED MOTION
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .film-heart {
+                animation: none;
+            }
+
+            .film-button {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body class="birthday-film-page">
+
+    <!-- =====================================
+         NAVIGATION
+    ===================================== -->
+
+    <header class="main-header">
+
+        <!-- BRAND IMAGE -->
+        <a href="../index.html" class="brand-logo">
+            <img src="../assets/nicholas-cynthia-logo.png"
+                 alt="Nicholas and Cynthia Logo">
+        </a>
+
+        <!-- TEXT LOGO -->
+        <a href="../index.html" class="logo">
+            HAPPY BIRTHDAY <span>CYNTHIA.</span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button class="mobile-menu-toggle"
+                id="mobileMenuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- NAVIGATION LINKS -->
+
+        <nav class="navbar" id="mainNav">
+
+            <a href="../index.html">Home</a>
+            <a href="letter.html">Love Letter</a>
+            <a href="memories.html">Memories</a>
+            <a href="reasons.html">Reasons</a>
+            <a href="flowers.html">Flowers 🌺</a>
+            <a href="surprise.html">Surprise 🎁</a>
+            <a href="birthday-film.html" 
+                class="active" aria-current="page">
+                Birthday Film
+            </a>
+            <a href="birthday-cake.html">Make a Wish 🎂</a>
+            <a href="final-suprise.html">Final Surprise</a>
+
+        </nav>
+
+
+        <!-- MUSIC CONTROL -->
+        <button class="music-button"
+                id="musicToggle"
+                type="button"
+                aria-label="Play background music"
+                aria-pressed="false">
+
+            <span id="musicIcon">♪</span>
+            <span id="musicText">Play Music</span>
+
+        </button>
+
+    </header>
+
+    <!-- =====================================
+         BACKGROUND MUSIC
+    ===================================== -->
+
+    <audio id="backgroundMusic" loop preload="auto">
+
+        <source src="../assets/romantic-song2.mp3"
+                type="audio/mpeg">
+
+        Your browser does not support audio playback.
+
+    </audio>
+
+    <!-- =====================================
+         MAIN FILM SECTION
+    ===================================== -->
+
+    <main class="film-container">
+
+        <!-- BACKGROUND VIDEO -->
+        <video
+            class="birthday-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="../assets/background-image.jpg"
+            aria-hidden="true">
+
+            <source src="../videos/birthday-background.mp4"
+                    type="video/mp4">
+
+            Your browser does not support video playback.
+
+        </video>
+
+        <!-- DARK OVERLAY -->
+        <div class="film-overlay"></div>
+
+        <!-- DECORATIVE HEARTS -->
+        <span class="film-heart one" aria-hidden="true">♥</span>
+
+        <span class="film-heart two" aria-hidden="true">♡</span>
+
+        <!-- BIRTHDAY MESSAGE -->
+        <section class="film-content">
+
+            <p class="film-subtitle">
+                A SPECIAL MOMENT FOR SOMEONE SPECIAL
+            </p>
+
+            <h1>
+                Happy Birthday,<br>
+                <span>Cynthia</span>
+            </h1>
+
+            <div class="film-divider"></div>
+
+            <p class="film-message">
+                Today is all about celebrating you.
+                Your smile, your beautiful heart, and the happiness
+                you bring into my life make every moment special.
+            </p>
+
+            <p class="film-signature">
+                With all my love ❤️
+            </p>
+
+            <a href="flowers.html" class="film-button">
+                Discover Your Surprise ✨
+            </a>
+
+        </section>
+
+        <!-- BOTTOM MESSAGE -->
+        <div class="film-bottom-text">
+            EVERY MOMENT WITH YOU IS A BEAUTIFUL STORY
+        </div>
+
+    </main>
+
+    <!-- =====================================
+         SHARED WEBSITE SCRIPTS
+    ===================================== -->
+
+    <script src="../js/music.js"></script>
+
+    <script src="../js/main.js"></script>
+
+</body>
+</html>
