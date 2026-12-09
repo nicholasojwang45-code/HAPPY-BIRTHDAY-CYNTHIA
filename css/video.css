@@ -1,0 +1,543 @@
+
+/* =====================================================
+   LOVE IN MOTION
+   CYNTHIA'S BIRTHDAY FILM
+   PREMIUM CINEMATIC STYLESHEET
+===================================================== */
+
+/* ==========================================
+   1. PAGE FOUNDATION
+========================================== */
+
+.birthday-film-page {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    background: #080308;
+    color: #fff;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    isolation: isolate;
+}
+
+.birthday-film-page *,
+.birthday-film-page *::before,
+.birthday-film-page *::after {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   2. HEADER
+========================================== */
+
+.birthday-film-page .main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 75px;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+
+    padding: 15px 5%;
+
+    background: rgba(12, 3, 10, 0.55);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* ==========================================
+   3. MAIN CINEMATIC AREA
+========================================== */
+
+.film-container {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #4b1030 0%,
+            #180714 55%,
+            #080308 100%
+        );
+}
+
+/* ==========================================
+   4. BACKGROUND VIDEO
+========================================== */
+
+.birthday-video {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: -2;
+
+    opacity: 0.82;
+}
+
+/* ==========================================
+   5. CINEMATIC OVERLAY
+========================================== */
+
+.film-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 0, 9, 0.93) 0%,
+            rgba(65, 5, 36, 0.72) 48%,
+            rgba(15, 0, 12, 0.53) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(8, 0, 8, 0.86) 0%,
+            transparent 48%,
+            rgba(8, 0, 8, 0.25) 100%
+        );
+
+    pointer-events: none;
+}
+
+/* Soft cinematic glow */
+
+.film-container::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 25%,
+            rgba(0, 0, 0, 0.38) 100%
+        );
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   6. MAIN FILM CONTENT
+========================================== */
+
+.film-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(900px, 90%);
+
+    margin: auto;
+
+    text-align: center;
+
+    padding: 155px 20px 125px;
+
+    animation: filmAppear 1.5s ease both;
+}
+
+/* Small heading */
+
+.film-subtitle {
+    color: #ff9bc7;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 6px;
+    line-height: 1.8;
+
+    margin: 0 0 25px;
+
+    text-transform: uppercase;
+
+    text-shadow: 0 0 20px rgba(255, 76, 155, 0.45);
+}
+
+/* Main title */
+
+.film-content h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: clamp(48px, 8vw, 105px);
+
+    line-height: 1.08;
+
+    font-weight: 700;
+
+    margin: 0;
+
+    letter-spacing: -2px;
+
+    color: #fff;
+
+    text-shadow:
+        0 5px 35px rgba(0, 0, 0, 0.65),
+        0 0 45px rgba(255, 76, 155, 0.12);
+}
+
+/* Highlighted title text */
+
+.film-content h1 span {
+    display: inline-block;
+
+    color: #ff66a8;
+
+    text-shadow:
+        0 0 20px rgba(247, 32, 122, 0.5),
+        0 0 45px rgba(247, 32, 122, 0.35);
+}
+
+/* ==========================================
+   7. DECORATIVE DIVIDER
+========================================== */
+
+.film-divider {
+    width: 110px;
+    height: 3px;
+
+    margin: 32px auto;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ff4c9b,
+        #fff,
+        #ff4c9b,
+        transparent
+    );
+
+    box-shadow: 0 0 15px rgba(255, 76, 155, 0.5);
+}
+
+/* ==========================================
+   8. FILM MESSAGE
+========================================== */
+
+.film-message {
+    width: min(680px, 100%);
+
+    margin: 0 auto;
+
+    color: rgba(255, 239, 247, 0.94);
+
+    font-size: clamp(15px, 2vw, 19px);
+
+    line-height: 2;
+
+    font-weight: 300;
+
+    letter-spacing: 0.3px;
+
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+   9. ROMANTIC SIGNATURE
+========================================== */
+
+.film-signature {
+    margin-top: 28px;
+
+    color: #ff9bc7;
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: clamp(19px, 3vw, 25px);
+
+    font-style: italic;
+
+    letter-spacing: 1px;
+
+    text-shadow: 0 0 20px rgba(255, 76, 155, 0.35);
+}
+
+/* ==========================================
+   10. SURPRISE BUTTON
+========================================== */
+
+.film-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 38px;
+
+    padding: 16px 36px;
+
+    min-height: 54px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 50px;
+
+    text-decoration: none;
+
+    color: #fff;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    background: linear-gradient(
+        135deg,
+        #fa2783,
+        #c00061,
+        #8d124e
+    );
+
+    box-shadow:
+        0 8px 25px rgba(247, 32, 122, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.film-button:hover {
+    transform: translateY(-5px) scale(1.04);
+
+    background: linear-gradient(
+        135deg,
+        #ff65a9,
+        #e51b78,
+        #a90058
+    );
+
+    box-shadow:
+        0 12px 35px rgba(247, 32, 122, 0.55),
+        0 0 25px rgba(247, 32, 122, 0.3);
+}
+
+.film-button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 5px;
+}
+
+/* ==========================================
+   11. BOTTOM CINEMATIC CAPTION
+========================================== */
+
+.film-bottom-text {
+    position: absolute;
+
+    bottom: 25px;
+    left: 0;
+
+    z-index: 3;
+
+    width: 100%;
+
+    padding: 0 15px;
+
+    text-align: center;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   12. ENTRANCE ANIMATION
+========================================== */
+
+@keyframes filmAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+
+}
+
+/* ==========================================
+   13. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .film-content {
+        width: 92%;
+    }
+
+    .film-content h1 {
+        font-size: clamp(48px, 9vw, 80px);
+    }
+
+    .film-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(12, 0, 9, 0.88),
+                rgba(45, 0, 25, 0.75)
+            ),
+            linear-gradient(
+                0deg,
+                rgba(8, 0, 8, 0.75),
+                transparent
+            );
+    }
+
+}
+
+/* ==========================================
+   14. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .birthday-film-page .main-header {
+        min-height: 65px;
+        padding: 12px 15px;
+    }
+
+    .film-container {
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+
+    .film-content {
+        width: 94%;
+        padding: 145px 10px 105px;
+    }
+
+    .film-content h1 {
+        font-size: clamp(42px, 12vw, 65px);
+        letter-spacing: -1px;
+        line-height: 1.12;
+    }
+
+    .film-subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+    }
+
+    .film-divider {
+        width: 75px;
+        margin: 25px auto;
+    }
+
+    .film-message {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .film-signature {
+        font-size: 19px;
+        margin-top: 22px;
+    }
+
+    .film-button {
+        padding: 14px 25px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        margin-top: 28px;
+    }
+
+    .film-bottom-text {
+        bottom: 18px;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+}
+
+/* ==========================================
+   15. SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .film-content h1 {
+        font-size: 39px;
+    }
+
+    .film-message {
+        font-size: 13px;
+    }
+
+    .film-button {
+        padding: 13px 20px;
+    }
+
+}
+
+/* ==========================================
+   16. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .film-content {
+        animation: none;
+    }
+
+    .film-button {
+        transition: none;
+    }
+
+    .film-button:hover {
+        transform: none;
+    }
+
+}
+
+/* ==========================================
+   END OF BIRTHDAY FILM STYLESHEET
+========================================== */

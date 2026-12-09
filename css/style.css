@@ -1,0 +1,1801 @@
+
+/* =====================================================
+   LOVE IN MOTION
+   PREMIUM ROMANTIC BIRTHDAY WEBSITE
+   Main Theme: Neon Pink | Fuchsia | Raspberry | Black
+   File: css/style.css
+===================================================== */
+
+
+/* =====================================================
+   1. ROOT VARIABLES
+===================================================== */
+
+:root {
+    --neon-pink: #F7207A;
+    --fuchsia: #D9086E;
+    --raspberry: #B9005B;
+    --passion-pink: #A8004F;
+    --rose-glow: #EF5A9E;
+    --bubblegum: #F4A6CB;
+
+    --deep-plum: #510D30;
+    --midnight-violet: #181022;
+    --soft-charcoal: #202024;
+    --jet-black: #050505;
+
+    --white: #FFFFFF;
+    --cream: #FFF8FC;
+    --text: #FCEAF3;
+    --muted: #C9B8C3;
+
+    --border-pink: rgba(247, 32, 122, 0.28);
+    --glass-pink: rgba(247, 32, 122, 0.08);
+
+    --transition: all 0.35s ease;
+    --pink-shadow: 0 0 25px rgba(247, 32, 122, 0.3);
+
+    --content-width: 1350px;
+}
+
+
+/* =====================================================
+   2. GLOBAL RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: var(--jet-black);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--neon-pink);
+    color: var(--white);
+}
+
+:focus-visible {
+    outline: 2px solid var(--bubblegum);
+    outline-offset: 4px;
+}
+
+
+/* =====================================================
+   3. SHARED NAVIGATION HEADER
+===================================================== */
+
+.main-header {
+
+  background-image:
+    linear-gradient(rgba(5, 5, 5, 0.78), rgba(5, 5, 5, 0.82)),
+    url("../assets/images/header-flower.jpg");
+
+background-size: cover;
+background-position: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    min-height: 85px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    padding: 15px 7%;
+
+    background: rgba(5, 5, 5, 0.88);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--border-pink);
+
+    box-shadow: 0 5px 30px rgba(247, 32, 122, 0.07);
+}
+
+/* Website logo */
+
+.logo {
+    flex-shrink: 0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    font-weight: 700;
+
+    color: var(--white);
+    white-space: nowrap;
+}
+
+/* COMPACT HEADER LOGO */
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 58px;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.brand-logo:hover img {
+    transform: scale(1.05);
+}
+
+/* HEADER ALIGNMENT */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+
+    .mobile-menu-toggle {
+        display: flex;
+        cursor: pointer;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .navbar {
+        display: none;
+    }
+
+    .navbar.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        z-index: 1001;
+    }
+
+}
+
+.logo span {
+    color: var(--neon-pink);
+}
+
+/* Navigation links */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.navbar a {
+    position: relative;
+
+    color: #E5CBD5;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition: var(--transition);
+}
+
+.navbar a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--neon-pink);
+
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--neon-pink);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+/* =====================================================
+   4. MUSIC CONTROLS
+===================================================== */
+
+/* Supports the music button classes and IDs used
+   by the shared music.js controller. */
+
+.music-button,
+.music-control button,
+#musicToggle,
+#musicButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 11px 17px;
+
+    border: 1px solid var(--neon-pink);
+    border-radius: 30px;
+
+    background: rgba(247, 32, 122, 0.08);
+    color: var(--bubblegum);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition: var(--transition);
+}
+
+.music-button:hover,
+.music-control button:hover,
+#musicToggle:hover,
+#musicButton:hover,
+.music-button.music-playing {
+    background: var(--neon-pink);
+    color: var(--white);
+
+    box-shadow:
+        0 0 15px rgba(247, 32, 122, 0.4),
+        0 0 30px rgba(217, 8, 110, 0.2);
+}
+
+#musicIcon,
+.music-icon {
+    display: inline-block;
+    margin-right: 3px;
+}
+
+.music-playing #musicIcon,
+.music-playing .music-icon {
+    animation: musicPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes musicPulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.35);
+    }
+}
+
+
+/* =====================================================
+   5. HOMEPAGE HERO SECTION
+===================================================== */
+
+.hero-section {
+    position: relative;
+
+    min-height: 850px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 140px 8% 100px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 80% 25%,
+            rgba(217, 8, 110, 0.22),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(247, 32, 122, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            125deg,
+            #050505,
+            #181022 60%,
+            #510D30
+        );
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(247, 32, 122, 0.12),
+            transparent 35%
+        );
+
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 70px;
+
+    width: 100%;
+    max-width: var(--content-width);
+
+    margin: auto;
+}
+
+.hero-text {
+    animation: fadeUp 1.2s ease both;
+}
+
+.small-heading,
+.section-subtitle {
+    color: var(--bubblegum);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero-text h1 {
+    margin: 25px 0;
+
+    color: var(--white);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(48px, 6vw, 82px);
+
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+.hero-text h1 span {
+    display: block;
+
+    color: var(--rose-glow);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 520px;
+
+    color: #E7D2DB;
+
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 2;
+}
+
+.hero-love {
+    margin-top: 18px;
+
+    color: var(--bubblegum);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 35px;
+}
+
+.hero-signature {
+    margin-top: 35px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-style: italic;
+}
+
+
+/* =====================================================
+   6. SHARED BUTTON STYLES
+===================================================== */
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 48px;
+
+    padding: 15px 24px;
+
+    border-radius: 40px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: center;
+
+    transition: var(--transition);
+}
+
+.primary-button {
+    color: var(--white);
+
+    background: linear-gradient(
+        135deg,
+        #F7207A,
+        #D9086E,
+        #A8004F
+    );
+
+    box-shadow: 0 5px 25px rgba(247, 32, 122, 0.3);
+}
+
+.primary-button:hover {
+    transform: translateY(-5px);
+
+    background: linear-gradient(
+        135deg,
+        #F4A6CB,
+        #F7207A
+    );
+
+    box-shadow: 0 8px 35px rgba(247, 32, 122, 0.5);
+}
+
+.secondary-button {
+    border: 1px solid var(--neon-pink);
+
+    color: var(--bubblegum);
+    background: rgba(247, 32, 122, 0.04);
+}
+
+.secondary-button:hover {
+    transform: translateY(-5px);
+
+    color: var(--white);
+    background: var(--neon-pink);
+}
+
+
+/* =====================================================
+   7. HERO IMAGE
+===================================================== */
+
+.hero-image-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 490px;
+
+    margin: auto;
+
+    animation: heroFloat 5s ease-in-out infinite;
+}
+
+.hero-image-frame {
+    position: relative;
+
+    padding: 12px;
+
+    overflow: hidden;
+
+    border: 2px solid var(--neon-pink);
+    border-radius: 230px 230px 30px 30px;
+
+    background: rgba(247, 32, 122, 0.08);
+
+    box-shadow:
+        0 0 15px rgba(247, 32, 122, 0.3),
+        0 0 55px rgba(217, 8, 110, 0.2);
+}
+
+.hero-image-frame img {
+    width: 100%;
+    height: 570px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 220px 220px 20px 20px;
+
+    transition: transform 0.8s ease;
+}
+
+.hero-image-frame:hover img {
+    transform: scale(1.04);
+}
+
+.image-decoration {
+    position: absolute;
+
+    border: 1px solid var(--rose-glow);
+    border-radius: 50%;
+
+    opacity: 0.6;
+
+    pointer-events: none;
+}
+
+.decoration-one {
+    top: -35px;
+    right: -25px;
+
+    width: 110px;
+    height: 110px;
+}
+
+.decoration-two {
+    bottom: 55px;
+    left: -35px;
+
+    width: 75px;
+    height: 75px;
+}
+
+.image-caption {
+    margin-top: 20px;
+
+    color: var(--rose-glow);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+
+    text-align: center;
+}
+
+.image-caption span {
+    margin-right: 5px;
+    color: var(--neon-pink);
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =====================================================
+   8. SCROLL INDICATOR
+===================================================== */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: var(--muted);
+
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    text-align: center;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 30px;
+
+    margin: 12px auto 0;
+
+    background: var(--neon-pink);
+
+    transform-origin: top;
+
+    animation: scrollPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scaleY(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+
+/* =====================================================
+   9. WELCOME SECTION
+===================================================== */
+
+.welcome-section {
+    padding: 110px 20px;
+
+    color: var(--white);
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #181022,
+        #510D30
+    );
+}
+
+.welcome-section h2,
+.section-heading h2 {
+    margin: 20px 0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(38px, 5vw, 58px);
+
+    font-weight: 600;
+}
+
+.welcome-section h2 {
+    color: var(--white);
+}
+
+.welcome-section h2 span,
+.section-heading h2 span {
+    color: var(--rose-glow);
+    font-style: italic;
+}
+
+.welcome-section p {
+    max-width: 680px;
+
+    margin: auto;
+
+    color: #E7CEDB;
+
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.welcome-decoration {
+    margin-top: 30px;
+
+    color: var(--neon-pink);
+    font-size: 30px;
+}
+
+
+/* =====================================================
+   10. HOMEPAGE SURPRISES SECTION
+===================================================== */
+
+.surprises-section {
+    padding: 110px 7%;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(217, 8, 110, 0.15),
+            transparent 45%
+        ),
+        #050505;
+}
+
+.section-heading {
+    max-width: 750px;
+
+    margin: 0 auto 65px;
+
+    text-align: center;
+}
+
+.section-heading h2 {
+    color: var(--white);
+}
+
+.section-heading p {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 2;
+}
+
+.surprise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    max-width: 1250px;
+    margin: auto;
+}
+
+
+/* =====================================================
+   11. HOMEPAGE SURPRISE CARDS
+   One consolidated style to avoid duplicate rules.
+===================================================== */
+
+.surprise-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-height: 280px;
+
+    padding: 38px 28px;
+
+    border: 1px solid rgba(247, 32, 122, 0.28);
+    border-radius: 22px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(247, 32, 122, 0.13),
+        rgba(30, 5, 22, 0.95)
+    );
+
+    transition: var(--transition);
+}
+
+.surprise-card:hover {
+    transform: translateY(-9px);
+
+    border-color: var(--neon-pink);
+
+    box-shadow:
+        0 15px 40px rgba(247, 32, 122, 0.2),
+        0 0 20px rgba(247, 32, 122, 0.1);
+}
+
+.featured-card {
+    background: linear-gradient(
+        145deg,
+        rgba(142, 48, 83, 0.35),
+        rgba(255, 255, 255, 0.04)
+    );
+}
+
+.final-card {
+    border-color: rgba(216, 141, 168, 0.5);
+}
+
+/* Supports both icon class names used in the HTML */
+
+.card-icon,
+.surprise-card-icon {
+    margin-bottom: 20px;
+
+    font-size: 43px;
+
+    filter: drop-shadow(
+        0 0 8px rgba(247, 32, 122, 0.5)
+    );
+}
+
+.surprise-card h3 {
+    margin-bottom: 14px;
+
+    color: #FF69AA;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+}
+
+.surprise-card p {
+    margin-bottom: 22px;
+
+    color: #E9D4DF;
+
+    font-size: 12px;
+    line-height: 2;
+}
+
+.surprise-card a {
+    display: inline-block;
+
+    margin-top: auto;
+
+    color: var(--neon-pink);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.surprise-card a:hover {
+    color: var(--bubblegum);
+    padding-left: 7px;
+}
+
+.surprise-card .btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+
+/* =====================================================
+   12. CLOSING SECTION
+===================================================== */
+
+.closing-section {
+    padding: 120px 20px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(81, 13, 48, 0.65),
+            transparent 75%
+        ),
+        linear-gradient(
+            135deg,
+            #050505,
+            #181022
+        );
+
+    border-top: 1px solid rgba(247, 32, 122, 0.2);
+}
+
+.closing-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.closing-content > span {
+    color: var(--bubblegum);
+
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+.closing-content h2 {
+    margin: 25px 0;
+
+    color: var(--cream);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(38px, 5vw, 60px);
+
+    line-height: 1.2;
+}
+
+.closing-content h2 span {
+    display: block;
+
+    color: var(--neon-pink);
+    font-style: italic;
+}
+
+.closing-content p {
+    margin-bottom: 35px;
+
+    color: #DFC7D2;
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* =====================================================
+   13. SHARED FOOTER
+===================================================== */
+
+.main-footer {
+    padding: 30px 15px;
+
+    text-align: center;
+
+    background: #050505;
+
+    border-top: 1px solid rgba(247, 32, 122, 0.3);
+}
+
+.main-footer p {
+    color: #C7AAB9;
+    font-size: 11px;
+}
+
+.main-footer span {
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--rose-glow);
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+}
+
+
+/* =====================================================
+   14. FLOATING HEARTS
+   Used by js/main.js on the homepage.
+===================================================== */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+
+    color: var(--neon-pink);
+
+    text-shadow:
+        0 0 8px rgba(247, 32, 122, 0.8),
+        0 0 20px rgba(217, 8, 110, 0.5);
+
+    animation: heartFloat linear forwards;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   15. GLOWING PARTICLES
+   Used by js/main.js on the homepage.
+===================================================== */
+
+.love-particle {
+    position: fixed;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: var(--neon-pink);
+
+    box-shadow:
+        0 0 8px var(--neon-pink),
+        0 0 16px var(--fuchsia);
+
+    pointer-events: none;
+    z-index: 4;
+
+    animation: particleGlow 5s ease-in-out forwards;
+}
+
+@keyframes particleGlow {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+}
+
+
+/* =====================================================
+   16. SCROLL REVEAL
+===================================================== */
+
+.reveal-element {
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+.reveal-element.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   17. GENERAL ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   18. TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .main-header {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .navbar a {
+        font-size: 10px;
+    }
+
+    .hero-content {
+        gap: 35px;
+    }
+
+    .hero-image-frame img {
+        height: 480px;
+    }
+
+    .surprise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =====================================================
+   19. MOBILE NAVIGATION AND HOMEPAGE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .main-header {
+        position: absolute;
+
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        gap: 12px;
+
+        padding: 14px 5%;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .music-button,
+    .music-control button,
+    #musicToggle,
+    #musicButton {
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    .navbar {
+        order: 3;
+
+        display: flex;
+
+        width: 100%;
+
+        justify-content: flex-start;
+
+        gap: 23px;
+
+        padding: 9px 0 5px;
+
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+
+        scrollbar-width: none;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar a {
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 200px 6% 90px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+
+        gap: 50px;
+
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 52px;
+    }
+
+    .hero-description {
+        margin: auto;
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image-container {
+        max-width: 390px;
+    }
+
+    .hero-image-frame img {
+        height: 480px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .welcome-section {
+        padding: 80px 7%;
+    }
+
+    .surprises-section {
+        padding: 80px 6%;
+    }
+
+    .surprise-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .surprise-card {
+        min-height: auto;
+    }
+
+    .closing-section {
+        padding: 85px 7%;
+    }
+}
+
+
+/* =====================================================
+   20. SMALL PHONE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .hero-text h1 {
+        font-size: 43px;
+    }
+
+    .hero-image-frame img {
+        height: 400px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+    .section-heading h2,
+    .welcome-section h2 {
+        font-size: 38px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+}
+
+
+/* =====================================================
+   21. ACCESSIBILITY AND REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-image-container {
+        animation: none;
+    }
+
+    .floating-heart,
+    .love-particle {
+        display: none;
+    }
+}
+
+
+/* =====================================================
+   END OF LOVE IN MOTION MAIN STYLESHEET
+===================================================== */
+
+/* =================================
+   RESPONSIVE MOBILE NAVIGATION
+================================= */
+
+.mobile-menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    z-index: 1001;
+}
+
+.mobile-menu-toggle span {
+    width: 21px;
+    height: 2px;
+    background: #f5c6d8;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hamburger animation */
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Desktop navigation */
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #e9a5c0;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+
+    .mobile-menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .main-header {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .main-nav {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 230px;
+        padding: 15px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        background: rgba(35, 5, 20, 0.97);
+        border: 1px solid rgba(230, 160, 190, 0.25);
+        border-radius: 12px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .main-nav.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .main-nav a {
+        padding: 13px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 14px;
+    }
+
+    .main-nav a:last-child {
+        border-bottom: none;
+    }
+}
+
+
+/* =====================================================
+   LOVE IN MOTION - PREMIUM GLASSMORPHISM HEADER
+   Theme: Dark + Electric Blue + Purple
+===================================================== */
+
+:root {
+    --header-bg: rgba(12, 18, 38, 0.82);
+    --header-blue: #087cf0;
+    --header-blue-light: #38bdf8;
+    --header-purple: #7928ff;
+    --header-text: #ffffff;
+    --header-muted: #c0c9dc;
+    --header-border: rgba(255, 255, 255, 0.12);
+    --header-gradient: linear-gradient(
+        110deg,
+        #087cf0,
+        #5425ff,
+        #7928ff
+    );
+    --header-transition: 0.3s ease;
+}
+
+/* MAIN HEADER */
+
+.main-header {
+    position: sticky;
+    top: 10px;
+    z-index: 1000;
+
+    width: min(97%, 1500px);
+    margin: 12px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 10px;
+
+    padding: 10px 15px;
+
+    background: var(--header-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid var(--header-border);
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(8, 124, 240, 0.10);
+
+    transition: var(--header-transition);
+    box-sizing: border-box;
+}
+
+.main-header:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* BRAND IMAGE */
+
+.main-header .brand-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.main-header .brand-logo img {
+    display: block;
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+/* TEXT LOGO */
+
+.main-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    flex-shrink: 0;
+
+    color: var(--header-text);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+
+.main-header .logo span {
+    background: var(--header-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* DESKTOP NAVIGATION */
+
+.main-header .navbar {
+    display: flex;
+    flex: 1 1 auto;
+
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 4px;
+
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.main-header .navbar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 9px;
+
+    color: var(--header-muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    white-space: nowrap;
+    border-radius: 30px;
+
+    transition: var(--header-transition);
+}
+
+.main-header .navbar a:hover,
+.main-header .navbar a.active {
+    color: #ffffff;
+
+    background: linear-gradient(
+        110deg,
+        rgba(8, 124, 240, 0.25),
+        rgba(121, 40, 255, 0.25)
+    );
+
+    box-shadow: 0 0 18px rgba(8, 124, 240, 0.15);
+}
+
+/* MUSIC BUTTON */
+
+.main-header .music-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    padding: 9px 12px;
+
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+
+    background: var(--header-gradient);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+
+    box-shadow: 0 5px 18px rgba(8, 124, 240, 0.2);
+
+    transition: var(--header-transition);
+}
+
+.main-header .music-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 22px rgba(8, 124, 240, 0.3),
+        0 0 15px rgba(121, 40, 255, 0.2);
+}
+
+/* MOBILE MENU BUTTON */
+
+.main-header .mobile-menu-toggle {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--header-border);
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+.main-header .mobile-menu-toggle span {
+    display: block;
+
+    width: 20px;
+    height: 2px;
+
+    background: white;
+    border-radius: 5px;
+
+    transition: var(--header-transition);
+}
+
+/* TABLETS AND SMALL SCREENS */
+
+@media (max-width: 1050px) {
+
+    .main-header {
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .main-header .navbar {
+        gap: 2px;
+    }
+
+    .main-header .navbar a {
+        padding: 7px 6px;
+        font-size: 10px;
+    }
+
+    .main-header .brand-logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .main-header .logo {
+        font-size: 16px;
+    }
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 900px) {
+
+    .main-header {
+        position: sticky;
+        top: 8px;
+
+        width: 95%;
+        margin: 8px auto;
+
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        padding: 10px 13px;
+        gap: 8px;
+    }
+
+    .main-header .brand-logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .main-header .logo {
+        font-size: 17px;
+    }
+
+    /* Show hamburger */
+
+    .main-header .mobile-menu-toggle {
+        display: flex;
+        order: 3;
+    }
+
+    /* Hide navigation by default */
+
+    .main-header .navbar {
+        display: none;
+
+        order: 4;
+        flex: 0 0 100%;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        gap: 5px;
+        padding: 12px;
+
+        background: rgba(11, 16, 32, 0.97);
+
+        border: 1px solid var(--header-border);
+        border-radius: 16px;
+
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Open navigation */
+
+    .main-header .navbar.active {
+        display: flex;
+    }
+
+    .main-header .navbar a {
+        width: 100%;
+        justify-content: flex-start;
+
+        padding: 11px 14px;
+
+        color: var(--header-muted);
+        font-size: 13px;
+        font-weight: 700;
+
+        box-sizing: border-box;
+    }
+
+    .main-header .music-button {
+        order: 2;
+        margin-left: auto;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 400px) {
+
+    .main-header {
+        width: 96%;
+        padding: 8px 9px;
+        gap: 6px;
+    }
+
+    .main-header .brand-logo img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .main-header .logo {
+        font-size: 14px;
+    }
+
+    .main-header .music-button {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .main-header .mobile-menu-toggle {
+        width: 35px;
+        height: 35px;
+    }
+}
